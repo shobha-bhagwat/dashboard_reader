@@ -16,6 +16,7 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
 - **Codex features used:** not recorded
 - **Artifacts:** [docs/UNDERSTAND.md](docs/UNDERSTAND.md); [AGENTS.md](AGENTS.md); [PLANS.md](PLANS.md)
 - **Sources opened:** See the source list in [docs/UNDERSTAND.md](docs/UNDERSTAND.md).
+- **PR:** [#1](https://github.com/shobha-bhagwat/dashboard_reader/pull/1)
 - **Commits / PRs / check output:** Pending approval; no commit or test run for this documentation task.
 
 ## 2. Plan
@@ -30,6 +31,7 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
 - **Codex features used:** not recorded
 - **Reflection:** Revision tasks used EXTRA HIGH effort; for small edits a lower setting would have sufficed. From here, effort is matched to task difficulty.
 - **Artifacts:** [AGENTS.md](AGENTS.md); [PLANS.md](PLANS.md); [docs/UNDERSTAND.md](docs/UNDERSTAND.md)
+- **PR:** [#1](https://github.com/shobha-bhagwat/dashboard_reader/pull/1)
 - **Commits / PRs / check output:** Pending approval; no commit or test run for this documentation task.
 
 ### Task: Revise plan with schema, benchmark, summary, accessibility, and release decisions
