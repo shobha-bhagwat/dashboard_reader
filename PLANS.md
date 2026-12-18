@@ -74,6 +74,8 @@ pyproject.toml
 
 The generator creates synthetic dashboard screenshots with matching ground-truth JSON; the scorer compares model responses with that ground truth. Any recorded-response fixture must be a real model response captured verbatim from a manual live benchmark run, with run metadata. Before the live provider and benchmark run exist, clearly labelled fake data may live in tests/stubs/ for early unit tests only; stubs are never recorded fixtures and never counted in benchmarks. Never hand-write, edit, or label a fabricated response as a recorded fixture. Keep real dashboards out of benchmarks and Git.
 
+The planned Docker base image is python:3.13-slim.
+
 ## Extracted dashboard JSON schema
 
 The extraction response is versioned, strict, and JSON-only. Reject unknown keys at schema boundaries. Pydantic models are the runtime source of truth; the JSON shape below is a compact contract example, not an implemented file yet. It contains structured observations only: there is no model-authored summary or other numeric prose.
@@ -152,7 +154,7 @@ The extraction response is versioned, strict, and JSON-only. Reject unknown keys
 | 5. Review | Review correctness, security, accessibility, scope, and documentation; fix findings. | Findings and resolutions are recorded; keyboard and assistive-technology review method is documented; no unsupported test or conformance claims. |
 | 6. Document | Complete user setup/use, configuration, privacy, limitations, evidence, contribution instructions, and manual benchmark reporting. | README/run instructions explain Docker use, API key setup, recorded mode, limits, number provenance, failure cases, and exact current commands. Manual live benchmark runs are recorded in docs/BENCHMARK.md with model, effort, dataset version, date, metrics, and cost/usage where available. |
 | 7. Ship | Prepare the challenge-ready MVP as a runnable Docker release with run instructions. A live URL is optional. | The baseline Docker release builds and runs locally using documented commands; the API key is supplied at runtime and is not baked into the image. If a hosted URL is provided, it has rate limiting and uses bring-your-own-key (BYOK); no platform key is exposed. Release and checks are documented. |
-| 8. Automate | Add GitHub Actions for Python 3.12, lint, formatting, tests, scorer checks, and recorded-response replay. | CI replays only verbatim model responses captured from a manual live benchmark run, validates the pipeline and scorer, makes no live model call, needs no OPENAI_API_KEY, and passes the same canonical checks described in AGENTS.md. Workflow actions/dependencies are pinned or otherwise reproducibly constrained. |
+| 8. Automate | Add GitHub Actions for Python 3.13, lint, formatting, tests, scorer checks, and recorded-response replay. | CI replays only verbatim model responses captured from a manual live benchmark run, validates the pipeline and scorer, makes no live model call, needs no OPENAI_API_KEY, and passes the same canonical checks described in AGENTS.md. Workflow actions/dependencies are pinned or otherwise reproducibly constrained. |
 
 The stages are lifecycle checkpoints, not a promise to finish all engineering work within the current documentation task. Keep one task per branch and PR, with small commits. The user must approve this plan before implementation begins.
 
