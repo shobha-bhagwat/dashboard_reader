@@ -3,7 +3,7 @@
 - Date sent: 19 Dec 2026
 - Model / effort: GPT-5.6 Luna / LIGHT
 
-## Message 
+## Message 1 (original prompt)
 
 ~~~text
 FOR THIS TASK: I am using model Luna 5.6 at reasoning effort LIGHT, because
@@ -37,4 +37,19 @@ E. AGENTS.md: (1) replace the "Do not write application code before ... is
    sentence. (6) Add placeholder commands for the benchmark generator and
    scorer. (7) Add: record the user-supplied model and effort per task in
    EVIDENCE.md, and match effort to task difficulty.
+~~~
+
+## Message 2 (follow-up edit)
+
+~~~text
+FOR THIS TASK: I am using model Luna 5.6 at reasoning effort LIGHT, because
+this is a small, mechanical documentation edit. Record this exactly in
+EVIDENCE.md. Do not write code.
+
+My machine has Python 3.13.5 and no "py" launcher. Update AGENTS.md and
+PLANS.md: use Python 3.13 everywhere instead of 3.12 (stack, CI description,
+Automate stage, planned Docker base image), and change the venv setup command
+from "py -3.12 -m venv .venv" to "python -m venv .venv". Add a short
+EVIDENCE.md note of the reason: local environment is 3.13.5. Show a diff
+summary and wait.
 ~~~
