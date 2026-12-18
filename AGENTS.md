@@ -25,13 +25,13 @@ Planned layout:
 
 ## Stack and setup
 
-- Python 3.12, FastAPI, plain HTML/CSS/JavaScript, pytest, Ruff, GitHub Actions.
+- Python 3.13, FastAPI, plain HTML/CSS/JavaScript, pytest, Ruff, GitHub Actions.
 - OpenAI API for runtime vision; read the key from OPENAI_API_KEY. Never commit secrets.
 - Use a pyproject.toml with setuptools packaging and a dev extra containing pytest, Ruff, and build. Keep the install and commands below aligned with that project configuration when it is added.
 - PowerShell setup from the repository root:
 
 ~~~powershell
-py -3.12 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 ~~~
@@ -62,7 +62,7 @@ $env:DASHBOARD_READER_MODE = "recorded"
 .\.venv\Scripts\python.exe scripts\score_benchmark.py
 ~~~
 
-CI should use Python 3.12, install .[dev], and set DASHBOARD_READER_MODE=recorded. Run:
+CI should use Python 3.13, install .[dev], and set DASHBOARD_READER_MODE=recorded. Run:
 
 ~~~sh
 python -m pytest

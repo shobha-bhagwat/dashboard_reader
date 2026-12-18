@@ -67,6 +67,18 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
 - **Artifacts:** [PLANS.md](PLANS.md); [AGENTS.md](AGENTS.md); [EVIDENCE.md](EVIDENCE.md); [evidence/prompts/README.md](evidence/prompts/README.md)
 - **Commits / PRs / check output:** No commit; no code or tests were run for this documentation-only revision.
 
+### Task: Align planned Python version with local environment
+
+- **Goal:** Update AGENTS.md and PLANS.md from Python 3.12 to Python 3.13, use the available python executable for virtualenv setup, and record the planned Python 3.13 Docker base image.
+- **Prompt summary:** User requested a small, mechanical documentation edit and specified the exact model and effort to record.
+- **Model:** Luna 5.6
+- **Reasoning effort:** LIGHT
+- **Why:** User stated this is a small, mechanical documentation edit.
+- **Codex features used:** not recorded
+- **Reason:** Local environment is Python 3.13.5 and has no py launcher.
+- **Artifacts:** [AGENTS.md](AGENTS.md); [PLANS.md](PLANS.md); [EVIDENCE.md](EVIDENCE.md)
+- **Commits / PRs / check output:** No commit; no code or tests were run for this documentation-only revision.
+
 ## 3. Build
 
 ### Task: [add task name]
