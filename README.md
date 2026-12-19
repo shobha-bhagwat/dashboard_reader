@@ -24,9 +24,9 @@ This project is built solo for the GeeksforGeeks × OpenAI Build with Codex chal
 
 Accuracy will be measured on synthetic dashboards generated from known data. Uploaded images are treated as untrusted input, so any text inside them cannot act as instructions. The repository contains no real company data.
 
-# Planned tech stack:
+# Current scaffold and configuration:
 
-Python 3.12 and FastAPI, a plain HTML, CSS and JavaScript front end, pytest and ruff for checks, GitHub Actions for continuous integration, and the OpenAI API for vision extraction.
+Python 3.13, FastAPI, a plain HTML, CSS and JavaScript front end, pytest and Ruff for checks, GitHub Actions for continuous integration, and the OpenAI API for vision extraction. The scaffold defaults to `DASHBOARD_READER_MODE=recorded`, a 5 MiB upload limit, and 20 megapixels. Override these with `DASHBOARD_READER_MAX_UPLOAD_BYTES`, `DASHBOARD_READER_MAX_PIXELS`, `DASHBOARD_READER_MODEL`, and `DASHBOARD_READER_EFFORT`. Model and effort defaults are configurable placeholders; no accuracy or cost benchmark has selected a live model yet. Runtime API keys are not part of application settings and must not be logged.
 
 # Status:
 

@@ -1,0 +1,136 @@
+"""Strict provenance-aware schema for one extracted dashboard."""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+ShortText = Annotated[str, Field(min_length=1, max_length=500)]
+Identifier = Annotated[str, Field(min_length=1, max_length=100)]
+Confidence = Literal["high", "medium", "low"]
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
+
+
+class BoundingBox(StrictModel):
+    x: float = Field(ge=0, le=1)
+    y: float = Field(ge=0, le=1)
+    width: float = Field(gt=0, le=1)
+    height: float = Field(gt=0, le=1)
+
+    @model_validator(mode="after")
+    def stays_in_image(self) -> BoundingBox:
+        if self.x + self.width > 1 or self.y + self.height > 1:
+            raise ValueError("bounding box must stay within normalized image bounds")
+        return self
+
+
+class TextObservation(StrictModel):
+    text: ShortText
+    status: Literal["read"]
+    bbox: BoundingBox | None = None
+
+
+class ReadEvidence(StrictModel):
+    visible_text: ShortText
+    bbox: BoundingBox | None = None
+
+
+class EstimatedEvidence(StrictModel):
+    method: ShortText
+    bbox: BoundingBox | None = None
+
+
+class ReadNumericObservation(StrictModel):
+    status: Literal["read"]
+    value: float | None = Field(default=None, allow_inf_nan=False)
+    display: ShortText
+    unit: Annotated[str, Field(max_length=80)] | None = None
+    evidence: ReadEvidence
+    confidence: Confidence
+
+
+class EstimatedNumericObservation(StrictModel):
+    status: Literal["estimated"]
+    value: float = Field(allow_inf_nan=False)
+    display: ShortText
+    unit: Annotated[str, Field(max_length=80)] | None = None
+    evidence: EstimatedEvidence
+    confidence: Confidence
+
+    @model_validator(mode="after")
+    def display_signals_estimate(self) -> EstimatedNumericObservation:
+        normalized = self.display.casefold().lstrip()
+        if not normalized.startswith(("about ", "approximately ", "~", "≈", "roughly ", "around ")):
+            raise ValueError("estimated display must clearly signal approximation")
+        return self
+
+
+NumericObservation = Annotated[
+    ReadNumericObservation | EstimatedNumericObservation,
+    Field(discriminator="status"),
+]
+
+
+class Filter(StrictModel):
+    label: TextObservation
+    value: TextObservation
+
+
+class KPI(StrictModel):
+    id: Identifier
+    label: TextObservation
+    value: NumericObservation
+
+
+class AxisTick(StrictModel):
+    value: NumericObservation
+
+
+class Axis(StrictModel):
+    label: TextObservation | None
+    unit: Annotated[str, Field(max_length=80)] | None = None
+    scale: Literal["linear", "log", "time", "other"] = "linear"
+    categories: list[TextObservation | NumericObservation] = Field(
+        default_factory=list, max_length=200
+    )
+    ticks: list[AxisTick] = Field(default_factory=list, max_length=100)
+
+
+class ChartPoint(StrictModel):
+    x: TextObservation | NumericObservation
+    y: NumericObservation
+
+
+class Series(StrictModel):
+    name: TextObservation
+    points: list[ChartPoint] = Field(max_length=500)
+
+
+class Chart(StrictModel):
+    id: Identifier
+    title: TextObservation
+    chart_type: Literal["bar", "line", "area", "scatter", "pie", "table", "other"]
+    x_axis: Axis | None
+    y_axis: Axis | None
+    series: list[Series] = Field(max_length=100)
+
+
+class DashboardDocument(StrictModel):
+    schema_version: Literal["1.0"]
+    title: TextObservation
+    filters: list[Filter] = Field(default_factory=list, max_length=100)
+    kpis: list[KPI] = Field(default_factory=list, max_length=100)
+    charts: list[Chart] = Field(default_factory=list, max_length=100)
+    warnings: list[ShortText] = Field(default_factory=list, max_length=100)
+
+    @model_validator(mode="after")
+    def ids_are_unique_within_sections(self) -> DashboardDocument:
+        for section, items in (("kpis", self.kpis), ("charts", self.charts)):
+            ids = [item.id for item in items]
+            if len(ids) != len(set(ids)):
+                raise ValueError(f"{section} ids must be unique")
+        return self

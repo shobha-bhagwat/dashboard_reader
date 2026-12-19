@@ -1,0 +1,1 @@
+"""Dashboard Reader application package."""
