@@ -91,7 +91,7 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
 - **Correction note:** The picker label is “6 Luna”; earlier entries said “GPT-6 Luna.” The original values above are retained as supplied for this B1 entry.
 - **Codex features used:** Codex-assisted code editing; no parallel tasks/branches, Plan mode, /review, or codex exec used.
 - **Artifacts:** [pyproject.toml](pyproject.toml); [app/config.py](app/config.py); [app/schemas/dashboard.py](app/schemas/dashboard.py); [app/services/image_validation.py](app/services/image_validation.py); [tests/test_schema.py](tests/test_schema.py); [tests/test_image_validation.py](tests/test_image_validation.py)
-- **Commits / PRs / check output:** The Codex sandbox has no network. The user reports that package installation and build ran on their machine; pytest and Ruff were run by Codex in the user-created `.venv`. The attached output below is pasted verbatim. No other checks are claimed. PR: pending.
+- **Commits / PRs / check output:** The Codex sandbox has no network. The user reports that package installation and build ran on their machine; pytest and Ruff were run by Codex in the user-created `.venv`. The attached output below is pasted verbatim. No other checks are claimed. PR: https://github.com/shobha-bhagwat/dashboard_reader/pull/3.
 
 ### B1 follow-up: schema and lint fixes
 
@@ -102,8 +102,19 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
 - **Why:** User stated these are small, well-specified schema and lint fixes.
 - **Codex features used:** Codex-assisted code editing; no parallel tasks/branches, Plan mode, /review, or codex exec used.
 - **Artifacts:** [app/schemas/dashboard.py](app/schemas/dashboard.py); [tests/test_schema.py](tests/test_schema.py)
-- **PR:** Pending.
+- **PR:** https://github.com/shobha-bhagwat/dashboard_reader/pull/3.
 - **Check output:** See the attached output pasted verbatim under the original B1 entry above.
+
+### Task: Record B1 pull request link
+
+- **Goal:** Add the approved pull request link to both B1 evidence entries.
+- **Prompt summary:** User requested a small mechanical documentation edit and supplied the pull request URL; no code or new checks were requested.
+- **Model:** 5.6 Luna
+- **Reasoning effort:** Light
+- **Why:** User stated this is a small mechanical documentation edit.
+- **Codex features used:** Codex-assisted documentation editing.
+- **Artifacts:** [EVIDENCE.md](EVIDENCE.md)
+- **Commits / PRs / check output:** No checks run; no claims beyond the existing recorded output.
 
 #### Attached check output (verbatim)
 
