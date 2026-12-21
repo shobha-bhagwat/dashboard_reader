@@ -201,7 +201,7 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
   ~~~
 
 - **Manual review note:** Keyboard & NVDA tests run successfully
-- **Commits / PRs:** No commit; changes remain on the current branch.
+- **Commits / PRs:** [#4](https://github.com/shobha-bhagwat/dashboard_reader/pull/4)
 
 ### B2 follow-up 2
 
@@ -239,7 +239,7 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
   PS> .\.venv\Scripts\ruff.exe format --check .
   16 files already formatted
   ~~~
-- **Commits / PRs:** No commit; changes remain on the current branch.
+- **Commits / PRs:** [#4](https://github.com/shobha-bhagwat/dashboard_reader/pull/4)
 
 ### B2 evidence update
 
@@ -251,7 +251,7 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
 - **Codex features used:** Codex-assisted documentation editing.
 - **Artifacts:** [EVIDENCE.md](EVIDENCE.md); [B2 prompt](evidence/prompts/08-build-b2-summary-renderer.md)
 - **Commits / PRs / check output:** No additional checks run; the attached output is recorded
-  under the existing B2 entry. PR link remains pending.
+  under the existing B2 entry. [#4](https://github.com/shobha-bhagwat/dashboard_reader/pull/4)
 
 ### B2 follow-up
 
@@ -290,7 +290,7 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
   PS> .\.venv\Scripts\ruff.exe format --check .
   16 files already formatted
   ~~~
-- **Commits / PRs:** No commit; changes remain on the current branch.
+- **Commits / PRs:** [#4](https://github.com/shobha-bhagwat/dashboard_reader/pull/4)
 
 #### Attached check output (verbatim)
 
