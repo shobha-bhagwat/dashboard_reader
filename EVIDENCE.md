@@ -116,6 +116,182 @@ Prompt artifacts: [evidence/prompts/README.md](evidence/prompts/README.md). Prom
 - **Artifacts:** [EVIDENCE.md](EVIDENCE.md)
 - **Commits / PRs / check output:** No checks run; no claims beyond the existing recorded output.
 
+### B2: Deterministic summary builder and accessible renderer
+
+- **Goal:** Harden element IDs and implement validated-data summaries, escaped accessible HTML,
+  readable CSS, synthetic test stubs, structure/security tests, and a disk-rendering script.
+- **Prompt summary:** User requested only Phase B2, with no routes, upload page, providers, or network
+  code; see [the B2 prompt](evidence/prompts/08-build-b2-summary-renderer.md).
+- **Model:** 6 Luna
+- **Reasoning effort:** Medium
+- **Why:** User stated that the requirements are detailed and the work is well specified.
+- **Codex features used:** Codex-assisted code editing.
+- **Artifacts:** [app/schemas/dashboard.py](app/schemas/dashboard.py);
+  [app/services/summary.py](app/services/summary.py);
+  [app/rendering/dashboard_page.py](app/rendering/dashboard_page.py);
+  [app/static/app.css](app/static/app.css); [tests/stubs/](tests/stubs/);
+  [tests/test_summary.py](tests/test_summary.py); [tests/test_rendering.py](tests/test_rendering.py);
+  [tests/test_accessibility_structure.py](tests/test_accessibility_structure.py);
+  [scripts/render_stub.py](scripts/render_stub.py)
+- **Decisions:** Filters have no schema identifiers, so summary links to filters use a fixed
+  "filters" anchor. KPI and chart links use prefixed IDs derived from validated identifiers.
+  Proposed by Codex, accepted by the user.
+- **Check output (attached, verbatim):**
+
+  ~~~text
+  C:\Users\shobh\> $env:DASHBOARD_READER_MODE = "recorded"
+  C:\Users\shobh\> .\.venv\Scripts\python.exe -m pytest -v
+  ================================================= test session starts =================================================
+  platform win32 -- Python 3.13.5, pytest-8.3.4, pluggy-1.7.0 -- C:\Users\shobh\Documents\dashboard_reader\.venv\Scripts\python.exe
+  cachedir: .pytest_cache
+  rootdir: C:\Users\shobh\Documents\dashboard_reader
+  configfile: pyproject.toml
+  plugins: anyio-4.16.0
+  collected 42 items
+
+  tests/test_accessibility_structure.py::test_accessible_document_structure PASSED                                 [  2%]
+  tests/test_accessibility_structure.py::test_empty_dashboard_has_no_empty_lists_or_tables PASSED                  [  4%]
+  tests/test_accessibility_structure.py::test_shared_kpi_and_chart_identifier_keeps_ids_unique PASSED              [  7%]
+  tests/test_image_validation.py::test_valid_png_is_accepted PASSED                                                [  9%]
+  tests/test_image_validation.py::test_valid_jpeg_is_accepted PASSED                                               [ 11%]
+  tests/test_image_validation.py::test_oversized_upload_is_rejected PASSED                                         [ 14%]
+  tests/test_image_validation.py::test_corrupt_image_is_rejected PASSED                                            [ 16%]
+  tests/test_image_validation.py::test_wrong_mime_type_is_rejected PASSED                                          [ 19%]
+  tests/test_image_validation.py::test_mismatched_extension_is_rejected PASSED                                     [ 21%]
+  tests/test_image_validation.py::test_pixel_limit_is_checked_from_header PASSED                                   [ 23%]
+  tests/test_rendering.py::test_estimates_appear_with_visible_provenance_in_summary_and_table PASSED               [ 26%]
+  tests/test_rendering.py::test_untrusted_text_is_escaped_and_inert PASSED                                         [ 28%]
+  tests/test_rendering.py::test_missing_values_are_not_invented PASSED                                             [ 30%]
+  tests/test_rendering.py::test_warnings_summary_is_generic_and_renderer_marks_notes_unverified PASSED             [ 33%]
+  tests/test_schema.py::test_valid_read_number_and_dashboard_are_accepted PASSED                                   [ 35%]
+  tests/test_schema.py::test_untagged_number_is_rejected PASSED                                                    [ 38%]
+  tests/test_schema.py::test_extra_keys_are_rejected PASSED                                                        [ 40%]
+  tests/test_schema.py::test_estimated_value_without_method_is_rejected PASSED                                     [ 42%]
+  tests/test_schema.py::test_read_value_without_visible_text_is_rejected PASSED                                    [ 45%]
+  tests/test_schema.py::test_out_of_range_bbox_is_rejected PASSED                                                  [ 47%]
+  tests/test_schema.py::test_estimated_value_requires_approximate_display PASSED                                   [ 50%]
+  tests/test_schema.py::test_estimated_display_accepts_approximation_prefixes[about] PASSED                        [ 52%]
+  tests/test_schema.py::test_estimated_display_accepts_approximation_prefixes[approximately] PASSED                [ 54%]
+  tests/test_schema.py::test_estimated_display_accepts_approximation_prefixes[~] PASSED                            [ 57%]
+  tests/test_schema.py::test_estimated_display_accepts_approximation_prefixes[≈] PASSED                            [ 59%]
+  tests/test_schema.py::test_estimated_display_accepts_approximation_prefixes[roughly] PASSED                      [ 61%]
+  tests/test_schema.py::test_estimated_display_accepts_approximation_prefixes[around] PASSED                       [ 64%]
+  tests/test_schema.py::test_warnings_are_bounded PASSED                                                           [ 66%]
+  tests/test_schema.py::test_warnings_accept_bounded_text PASSED                                                   [ 69%]
+  tests/test_schema.py::test_duplicate_kpi_ids_are_rejected PASSED                                                 [ 71%]
+  tests/test_schema.py::test_duplicate_chart_ids_are_rejected PASSED                                               [ 73%]
+  tests/test_schema.py::test_unsafe_identifiers_are_rejected[A] PASSED                                             [ 76%]
+  tests/test_schema.py::test_unsafe_identifiers_are_rejected[has space] PASSED                                     [ 78%]
+  tests/test_schema.py::test_unsafe_identifiers_are_rejected[x/y] PASSED                                          [ 80%]
+  tests/test_schema.py::test_unsafe_identifiers_are_rejected[] PASSED                                             [ 83%]
+  tests/test_schema.py::test_unsafe_identifiers_are_rejected[_start] PASSED                                       [ 85%]
+  tests/test_schema.py::test_identifier_accepts_safe_characters_and_maximum_length PASSED                          [ 88%]
+  tests/test_schema.py::test_identifier_rejects_more_than_one_hundred_characters PASSED                            [ 90%]
+  tests/test_summary.py::test_summary_covers_dashboard_and_preserves_estimate_provenance PASSED                    [ 92%]
+  tests/test_summary.py::test_missing_chart_value_skips_extreme_sentence PASSED                                    [ 95%]
+  tests/test_summary.py::test_read_kpi_with_missing_numeric_value_keeps_display PASSED                             [ 97%]
+  tests/test_summary.py::test_extremes_use_explicit_wording_and_estimate_notice PASSED                             [100%]
+
+  ================================================= 42 passed in 0.60s ==================================================
+  C:\Users\shobh\> .\.venv\Scripts\ruff.exe check .
+  All checks passed!
+  C:\Users\shobh\> .\.venv\Scripts\ruff.exe format --check .
+  16 files already formatted
+  C:\Users\shobh\>
+  ~~~
+
+- **Manual review note:** Keyboard & NVDA tests run successfully
+- **Commits / PRs:** No commit; changes remain on the current branch.
+
+### B2 follow-up 2
+
+- **Goal:** Correct renderer heading associations, ID namespaces and links, missing read-value
+  display, conditional sections, chart typing, and structural tests.
+- **Prompt summary:** User requested seven precise renderer fixes and tests for labelled heading
+  targets, heading order, empty lists/tables, and shared KPI/chart identifiers.
+- **Model:** 6 Luna
+- **Reasoning effort:** Medium
+- **Why:** User stated these are precisely specified fixes with tests.
+- **Codex features used:** Codex-assisted code editing.
+- **Artifacts:** [app/rendering/dashboard_page.py](app/rendering/dashboard_page.py);
+  [tests/test_accessibility_structure.py](tests/test_accessibility_structure.py);
+  [tests/test_rendering.py](tests/test_rendering.py)
+- **Check output:** From `C:\Users\shobh\Documents\dashboard_reader`:
+
+  ~~~text
+  PS> $env:DASHBOARD_READER_MODE = "recorded"; .\.venv\Scripts\python.exe -m pytest
+  ============================= test session starts =============================
+  platform win32 -- Python 3.13.5, pytest-8.3.4, pluggy-1.7.0
+  rootdir: C:\Users\shobh\Documents\dashboard_reader
+  configfile: pyproject.toml
+  plugins: anyio-4.16.0
+  collected 39 items
+
+  tests\test_accessibility_structure.py ...                                [  7%]
+  tests\test_image_validation.py .......                                   [ 25%]
+  tests\test_rendering.py ...                                              [ 33%]
+  tests\test_schema.py ........................                            [ 94%]
+  tests\test_summary.py ..                                                 [100%]
+
+  ============================== 39 passed in 0.55s ==============================
+  PS> .\.venv\Scripts\ruff.exe check .
+  All checks passed!
+  PS> .\.venv\Scripts\ruff.exe format --check .
+  16 files already formatted
+  ~~~
+- **Commits / PRs:** No commit; changes remain on the current branch.
+
+### B2 evidence update
+
+- **Goal:** Record the supplied B2 prompt link, verbatim check output, and manual review note.
+- **Prompt summary:** User requested a small mechanical documentation edit only.
+- **Model:** 5.6 Luna
+- **Reasoning effort:** LIGHT
+- **Why:** User stated this is a small mechanical documentation edit.
+- **Codex features used:** Codex-assisted documentation editing.
+- **Artifacts:** [EVIDENCE.md](EVIDENCE.md); [B2 prompt](evidence/prompts/08-build-b2-summary-renderer.md)
+- **Commits / PRs / check output:** No additional checks run; the attached output is recorded
+  under the existing B2 entry. PR link remains pending.
+
+### B2 follow-up
+
+- **Goal:** Refine deterministic summary wording and provenance handling, warning presentation,
+  and remove a duplicated renderer branch.
+- **Prompt summary:** User requested small, precisely specified summary and renderer changes with
+  regression tests for missing read values, extrema wording, estimated extrema, generic warnings,
+  unverified warning notes, and explicit TextObservation handling.
+- **Model:** 5.6 Luna
+- **Reasoning effort:** LIGHT
+- **Why:** User stated these are small, precisely specified code changes with tests.
+- **Codex features used:** Codex-assisted code editing.
+- **Artifacts:** [app/services/summary.py](app/services/summary.py);
+  [app/rendering/dashboard_page.py](app/rendering/dashboard_page.py);
+  [tests/test_summary.py](tests/test_summary.py); [tests/test_rendering.py](tests/test_rendering.py)
+- **Check output:** From `C:\Users\shobh\Documents\dashboard_reader`:
+
+  ~~~text
+  PS> $env:DASHBOARD_READER_MODE = "recorded"; .\.venv\Scripts\python.exe -m pytest
+  ============================= test session starts =============================
+  platform win32 -- Python 3.13.5, pytest-8.3.4, pluggy-1.7.0
+  rootdir: C:\Users\shobh\Documents\dashboard_reader
+  configfile: pyproject.toml
+  plugins: anyio-4.16.0
+  collected 42 items
+
+  tests\test_accessibility_structure.py ...                                [  7%]
+  tests\test_image_validation.py .......                                   [ 23%]
+  tests\test_rendering.py ....                                             [ 33%]
+  tests\test_schema.py ........................                            [ 90%]
+  tests\test_summary.py ....                                               [100%]
+
+  ============================== 42 passed in 0.56s ==============================
+  PS> .\.venv\Scripts\ruff.exe check .
+  All checks passed!
+  PS> .\.venv\Scripts\ruff.exe format --check .
+  16 files already formatted
+  ~~~
+- **Commits / PRs:** No commit; changes remain on the current branch.
+
 #### Attached check output (verbatim)
 
 ~~~text
@@ -296,6 +472,27 @@ Successfully built dashboard_reader-0.1.0.tar.gz and dashboard_reader-0.1.0-py3-
 - **Codex features used:** [record feature or not used and why]
 - **Artifacts:** [link findings, fixes, commits, PR]
 - **Commits / PRs / check output:** [add review evidence and actual output]
+
+### Manual accessibility review: generated stub dashboard
+
+- **Goal:** Review keyboard navigation and NVDA output for the generated stub page.
+- **Prompt summary:** User supplied a manual accessibility review of
+  `out/stub_dashboard.html`, generated from the hand-written test stub.
+- **Model:** Not provided; this review was performed manually by the user.
+- **Reasoning effort:** Not provided; this review was performed manually by the user.
+- **Why:** Record user-performed accessibility evidence without attributing it to Codex.
+- **Codex features used:** None; the review was performed by the user in Chrome and NVDA.
+- **Artifacts:** `out/stub_dashboard.html`, generated by `scripts/render_stub.py` from
+  `tests/stubs/`; Chrome 159.0.8154.108; NVDA 2026.3.2.
+- **Review evidence:** Keyboard-only review passed: skip link was first and visible on focus,
+  Enter moved focus to main content, focus outlines were clear, order was top to bottom,
+  summary links jumped to their targets, and Shift+Tab worked without traps. NVDA review
+  passed: 1 reached the main heading, H followed heading order, D moved among named landmarks,
+  T reached tables, table headers were announced, and estimated values were announced as
+  estimated. No problems were found.
+- **Scope limits:** Other screen readers, browsers, mobile, high contrast, zoom, text resizing,
+  and real non-stub dashboards were not checked.
+- **Commits / PRs / check output:** No commit; this was a manual review of the generated stub.
 
 ## 6. Document
 
