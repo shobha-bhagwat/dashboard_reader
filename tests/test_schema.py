@@ -5,11 +5,16 @@ from app.schemas.dashboard import DashboardDocument
 
 
 def document(value: dict) -> dict:
+    kpi = {
+        "id": "revenue",
+        "label": {"text": "Revenue", "status": "read"},
+        "value": value,
+    }
     return {
         "schema_version": "1.0",
         "title": {"text": "Quarterly revenue", "status": "read"},
         "filters": [],
-        "kpis": [{"id": "revenue", "label": {"text": "Revenue", "status": "read"}, "value": value}],
+        "kpis": [kpi],
         "charts": [],
     }
 
@@ -120,4 +125,25 @@ def test_duplicate_chart_ids_are_rejected() -> None:
     invalid = document(read_value())
     invalid["charts"] = [chart, chart]
     with pytest.raises(ValidationError, match="charts ids must be unique"):
+        DashboardDocument.model_validate(invalid)
+
+
+@pytest.mark.parametrize("identifier", ["A", "has space", "x/y", "", "_start"])
+def test_unsafe_identifiers_are_rejected(identifier: str) -> None:
+    invalid = document(read_value())
+    invalid["kpis"][0]["id"] = identifier
+    with pytest.raises(ValidationError):
+        DashboardDocument.model_validate(invalid)
+
+
+def test_identifier_accepts_safe_characters_and_maximum_length() -> None:
+    valid = document(read_value())
+    valid["kpis"][0]["id"] = "a" + "b" * 99
+    assert DashboardDocument.model_validate(valid).kpis[0].id == "a" + "b" * 99
+
+
+def test_identifier_rejects_more_than_one_hundred_characters() -> None:
+    invalid = document(read_value())
+    invalid["kpis"][0]["id"] = "a" * 101
+    with pytest.raises(ValidationError):
         DashboardDocument.model_validate(invalid)

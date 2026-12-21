@@ -7,7 +7,10 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ShortText = Annotated[str, Field(min_length=1, max_length=500)]
-Identifier = Annotated[str, Field(min_length=1, max_length=100)]
+Identifier = Annotated[
+    str,
+    Field(min_length=1, max_length=100, pattern=r"^[a-z0-9][a-z0-9_-]*$"),
+]
 Confidence = Literal["high", "medium", "low"]
 
 
@@ -64,7 +67,8 @@ class EstimatedNumericObservation(StrictModel):
     @model_validator(mode="after")
     def display_signals_estimate(self) -> EstimatedNumericObservation:
         normalized = self.display.casefold().lstrip()
-        if not normalized.startswith(("about ", "approximately ", "~", "≈", "roughly ", "around ")):
+        estimate_prefixes = ("about ", "approximately ", "~", "≈", "roughly ", "around ")
+        if not normalized.startswith(estimate_prefixes):
             raise ValueError("estimated display must clearly signal approximation")
         return self
 
