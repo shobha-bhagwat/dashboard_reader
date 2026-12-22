@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from app.config import Settings, settings
-from app.providers import ExtractionProvider, ProviderUnavailable, get_provider
+from app.providers import ExtractionProvider, ProviderError, ProviderUnavailable, get_provider
 from app.rendering.dashboard_page import render_dashboard
 from app.rendering.error_page import render_error_page
 from app.rendering.upload_page import render_upload_page
@@ -120,6 +120,8 @@ def create_app(config: Settings = settings) -> FastAPI:
             return HTMLResponse(render_dashboard(document, css_href="/static/app.css"))
         except ProviderUnavailable:
             return error("unavailable", 503)
+        except ProviderError:
+            return error("invalid_output", 502)
         except ValidationError:
             return error("invalid_output", 502)
         except Exception:

@@ -71,8 +71,12 @@ def _chart(chart: Chart) -> str:
                 f"{_observation(point.x)}</th><td>{_numeric(point.y)}</td>"
                 f"<td>{_provenance(point.y)}</td></tr>"
             )
-    x_label = chart.x_axis.label.text if chart.x_axis and chart.x_axis.label else "Category"
-    y_label = chart.y_axis.label.text if chart.y_axis and chart.y_axis.label else "Value"
+    x_label = (
+        chart.x_axis.label.text if chart.x_axis and chart.x_axis.label else "axis title not visible"
+    )
+    y_label = (
+        chart.y_axis.label.text if chart.y_axis and chart.y_axis.label else "axis title not visible"
+    )
     x_unit = f" ({chart.x_axis.unit})" if chart.x_axis and chart.x_axis.unit else ""
     y_unit = f" ({chart.y_axis.unit})" if chart.y_axis and chart.y_axis.unit else ""
     table = (

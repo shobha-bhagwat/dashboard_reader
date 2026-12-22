@@ -24,6 +24,15 @@ class RecordedProvider:
     def extract(self, image: Any) -> dict[str, Any]:
         digest = image_sha256(image)
         path = self.fixtures_dir / f"{digest}.json"
+        if not path.exists():
+            path = next(
+                (
+                    candidate
+                    for candidate in self.fixtures_dir.glob("*.json")
+                    if _fixture_matches(candidate, digest)
+                ),
+                path,
+            )
         try:
             fixture = json.loads(path.read_text(encoding="utf-8"))
         except FileNotFoundError as exc:
@@ -36,3 +45,11 @@ class RecordedProvider:
         if not isinstance(response, dict):
             raise ProviderUnavailable("The recorded response is unavailable.")
         return response
+
+
+def _fixture_matches(path: Path, digest: str) -> bool:
+    """Allow named benchmark fixtures while preserving image-hash verification."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("image_sha256") == digest
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return False

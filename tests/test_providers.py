@@ -140,6 +140,9 @@ def test_worked_example_validates_and_is_in_prompt():
     assert DashboardDocument.model_validate(json.loads(WORKED_EXAMPLE))
     assert WORKED_EXAMPLE in EXTRACTION_PROMPT
     assert "every text field" in EXTRACTION_PROMPT.lower()
+    assert "Estimating chart values" in EXTRACTION_PROMPT
+    assert '"chart_type": "pie"' in WORKED_EXAMPLE
+    assert '"chart_type": "bar"' in WORKED_EXAMPLE
 
 
 def test_bare_string_series_name_repairs(monkeypatch):
