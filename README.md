@@ -26,7 +26,7 @@ Accuracy will be measured on synthetic dashboards generated from known data. Upl
 
 # Current scaffold and configuration:
 
-Python 3.13, FastAPI, a plain HTML, CSS and JavaScript front end, pytest and Ruff for checks, GitHub Actions for continuous integration, and the OpenAI API for vision extraction. The scaffold defaults to `DASHBOARD_READER_MODE=recorded`, a 5 MiB upload limit, and 20 megapixels. Override these with `DASHBOARD_READER_MAX_UPLOAD_BYTES`, `DASHBOARD_READER_MAX_PIXELS`, `DASHBOARD_READER_MODEL`, and `DASHBOARD_READER_EFFORT`. Model and effort defaults are configurable placeholders; no accuracy or cost benchmark has selected a live model yet. Runtime API keys are not part of application settings and must not be logged.
+Python 3.13, FastAPI, a plain HTML, CSS and JavaScript front end, pytest and Ruff for checks, GitHub Actions for continuous integration, and the OpenAI API for vision extraction. The app defaults to `DASHBOARD_READER_MODE=recorded`, a 5 MiB upload limit, and 20 megapixels. Configure live extraction with `DASHBOARD_READER_MODE=live`, `DASHBOARD_READER_MODEL`, and `OPENAI_API_KEY`. Optional settings are `DASHBOARD_READER_REASONING_EFFORT`, `DASHBOARD_READER_REQUEST_TIMEOUT` (90 seconds), and `DASHBOARD_READER_MAX_OUTPUT_TOKENS` (12000). Recorded fixtures are read from `DASHBOARD_READER_FIXTURES_DIR` (default `fixtures/recorded`). A fixture filename is the SHA-256 hex digest of the uploaded image converted to RGB, hashing the row-major pixel bytes only; dimensions and metadata are not included. API keys are read by the OpenAI SDK and are not logged.
 
 # Status:
 
