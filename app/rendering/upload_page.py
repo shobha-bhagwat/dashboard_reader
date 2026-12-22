@@ -10,6 +10,11 @@ def render_upload_page(settings: Settings, css_href: str = "/static/app.css") ->
     size_mb = settings.max_upload_bytes / (1024 * 1024)
     size = f"{size_mb:g} MB" if size_mb.is_integer() else f"{settings.max_upload_bytes:,} bytes"
     accept = ",".join((*ALLOWED_EXTENSIONS, "image/png", "image/jpeg"))
+    mode_notice = (
+        "<p>This image is sent to OpenAI for analysis.</p>"
+        if settings.mode == "live"
+        else "<p>Answers come from saved sample responses.</p>"
+    )
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -20,6 +25,7 @@ def render_upload_page(settings: Settings, css_href: str = "/static/app.css") ->
         "<p>Upload one dashboard screenshot to receive an accessible reading page. "
         "Every number is labelled “read” or “estimated”.</p>"
         "<p>Do not upload confidential or personal data.</p>"
+        f"{mode_notice}"
         "<p>The app does not keep the image after the request. The web framework may use a "
         "temporary file while processing the upload.</p>"
         '<form method="post" action="/analyze" enctype="multipart/form-data">'

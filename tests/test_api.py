@@ -74,6 +74,19 @@ def test_upload_page_privacy_wording():
     assert not ("never stored" in text or "never written to disk" in text)
 
 
+@pytest.mark.parametrize(
+    ("mode", "wording"),
+    [
+        ("live", "this image is sent to openai for analysis"),
+        ("recorded", "answers come from saved sample responses"),
+    ],
+)
+def test_upload_page_discloses_provider_mode(mode, wording):
+    response = client(config=Settings(mode=mode)).get("/")
+    assert wording in response.text.lower()
+    assert "temporary file" in response.text.lower()
+
+
 def test_valid_png_and_response_security_headers():
     c = client()
     response = upload(c, png())

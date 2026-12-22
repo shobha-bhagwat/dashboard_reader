@@ -30,6 +30,7 @@ def create_app(config: Settings = settings) -> FastAPI:
     app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
     app.state.settings = config
+    app.dependency_overrides[get_provider] = lambda: get_provider(config)
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
