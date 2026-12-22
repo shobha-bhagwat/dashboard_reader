@@ -48,3 +48,13 @@ def test_pixel_limit_is_checked_from_header() -> None:
         validate_image(
             image_bytes("PNG", (100, 100)), "dashboard.png", "image/png", max_pixels=9999
         )
+
+
+def test_decompression_bomb_error_has_pixels_kind(monkeypatch) -> None:
+    def reject(_stream):
+        raise Image.DecompressionBombError("details are private")
+
+    monkeypatch.setattr(Image, "open", reject)
+    with pytest.raises(ImageValidationError) as caught:
+        validate_image(b"\x89PNG\r\n\x1a\nbytes", "dashboard.png", "image/png")
+    assert caught.value.kind == "pixels"
