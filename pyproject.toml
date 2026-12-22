@@ -16,10 +16,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==8.3.4", "ruff==0.9.2", "build==1.2.2"]
+dev = ["pytest==8.3.4", "ruff==0.9.2", "build==1.2.2", "httpx==0.29.0"]
 
 [tool.setuptools.packages.find]
 include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["static/*"]
 
 [tool.ruff]
 line-length = 100

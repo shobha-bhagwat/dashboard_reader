@@ -2,7 +2,10 @@ from copy import deepcopy
 from html.parser import HTMLParser
 from itertools import pairwise
 
+from app.config import Settings
 from app.rendering.dashboard_page import render_dashboard
+from app.rendering.error_page import render_error_page
+from app.rendering.upload_page import render_upload_page
 from app.schemas.dashboard import DashboardDocument
 from tests.stubs.stub_dashboard import STUB_DOCUMENT
 
@@ -13,6 +16,7 @@ class StructureParser(HTMLParser):
         self.ids: list[str] = []
         self.links: list[str] = []
         self.labelledby: list[str] = []
+        self.describedby: list[str] = []
         self.label_text: dict[str, str] = {}
         self.headings: list[int] = []
         self.mains = 0
@@ -41,6 +45,8 @@ class StructureParser(HTMLParser):
             self.ids.append(values["id"])
         if values.get("aria-labelledby"):
             self.labelledby.extend(values["aria-labelledby"].split())
+        if values.get("aria-describedby"):
+            self.describedby.extend(values["aria-describedby"].split())
         if tag == "a" and values.get("href", "").startswith("#"):
             self.links.append(values["href"][1:])
         if tag == "table":
@@ -108,3 +114,13 @@ def test_shared_kpi_and_chart_identifier_keeps_ids_unique() -> None:
     parser = StructureParser()
     parser.feed(render_dashboard(DashboardDocument.model_validate(shared)))
     assert len(parser.ids) == len(set(parser.ids))
+
+
+def test_upload_and_error_accessibility_references_resolve() -> None:
+    for html in (render_upload_page(Settings()), render_error_page("corrupt")):
+        parser = StructureParser()
+        parser.feed(html)
+        assert parser.headings.count(1) == 1
+        assert len(parser.ids) == len(set(parser.ids))
+        assert all(target in parser.ids for target in parser.labelledby)
+        assert all(target in parser.ids for target in parser.describedby)
