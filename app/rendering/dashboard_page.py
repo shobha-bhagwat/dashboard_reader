@@ -57,10 +57,17 @@ def _kpi_table(document: DashboardDocument) -> str:
 
 def _chart(chart: Chart) -> str:
     rows = []
-    for series in chart.series:
+    series_headers = []
+    for series_index, series in enumerate(chart.series, start=1):
+        series_name = (
+            series.name.text
+            if series.name is not None
+            else f"Series {series_index} (no visible name)"
+        )
+        series_headers.append(series_name)
         for point in series.points:
             rows.append(
-                f'<tr><th scope="row">{_e(series.name.text)}: '
+                f'<tr><th scope="row">{_e(series_name)}: '
                 f"{_observation(point.x)}</th><td>{_numeric(point.y)}</td>"
                 f"<td>{_provenance(point.y)}</td></tr>"
             )
@@ -70,18 +77,26 @@ def _chart(chart: Chart) -> str:
     y_unit = f" ({chart.y_axis.unit})" if chart.y_axis and chart.y_axis.unit else ""
     table = (
         f"<table><caption>{_e(chart.title.text)} data</caption>"
-        '<thead><tr><th scope="col">Series and '
+        '<thead><tr><th scope="col">Series: '
+        f"{_e(', '.join(series_headers))}; "
         f'{_e(x_label + x_unit)}</th><th scope="col">{_e(y_label + y_unit)}</th>'
         '<th scope="col">Provenance</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>"
         if rows
         else ""
     )
+    axis_text = " ".join(
+        part
+        for part in (
+            f"X axis: {_e(x_label + x_unit)}." if chart.x_axis is not None else "",
+            f"Y axis: {_e(y_label + y_unit)}." if chart.y_axis is not None else "",
+        )
+        if part
+    )
     return (
         f'<section id="chart-{_e(chart.id)}" '
         f'aria-labelledby="chart-heading:{_e(chart.id)}"><h3 '
         f'id="chart-heading:{_e(chart.id)}">{_e(chart.title.text)}</h3>'
-        f"<p>{_e(chart.chart_type)} chart. X axis: {_e(x_label + x_unit)}. "
-        f"Y axis: {_e(y_label + y_unit)}.</p>"
+        f"<p>{_e(chart.chart_type)} chart. {axis_text}</p>"
         f"{table}</section>"
     )
 
@@ -89,6 +104,7 @@ def _chart(chart: Chart) -> str:
 def render_dashboard(document: DashboardDocument, css_href: str = "/static/app.css") -> str:
     """Render complete HTML with escaped data and semantic tables and landmarks."""
     sentences = build_summary(document)
+    title = document.title.text if document.title is not None else "Untitled dashboard"
     labels = {f"kpi-{item.id}": item.label.text for item in document.kpis}
     labels.update({f"chart-{item.id}": item.title.text for item in document.charts})
     labels["filters"] = "Filters"
@@ -134,10 +150,10 @@ def render_dashboard(document: DashboardDocument, css_href: str = "/static/app.c
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{_e(document.title.text)}</title><link rel="stylesheet" '
+        f'<title>{_e(title)}</title><link rel="stylesheet" '
         f'href="{_e(css_href)}"></head><body><a class="skip-link" href="#main">'
         "Skip to main content</a><header>"
-        f'<h1>{_e(document.title.text)}</h1></header><main id="main">'
+        f'<h1>{_e(title)}</h1></header><main id="main">'
         f"{summary_section}{filter_section}{kpis}{chart_section}{warnings}"
         "</main></body></html>"
     )

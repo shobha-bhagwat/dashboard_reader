@@ -41,6 +41,9 @@ def build_summary(document: DashboardDocument) -> list[SummarySentence]:
     """Return deterministic sentences and the validated element IDs they describe."""
     sentences: list[SummarySentence] = []
 
+    if document.title is None:
+        sentences.append(SummarySentence("No title was visible.", ()))
+
     for kpi in document.kpis:
         value = _numeric(kpi.value)
         label = _text(kpi.label)
@@ -54,9 +57,7 @@ def build_summary(document: DashboardDocument) -> list[SummarySentence]:
             sentences.append(SummarySentence(f"Filters: {details}.", ("filters",)))
 
     for chart in document.charts:
-        title = _text(chart.title)
-        if title is None:
-            continue
+        title = _text(chart.title) or "Untitled chart"
         axes = [
             description
             for description in (
@@ -73,10 +74,14 @@ def build_summary(document: DashboardDocument) -> list[SummarySentence]:
             )
         )
 
-        for series in chart.series:
-            name = _text(series.name)
+        for series_index, series in enumerate(chart.series, start=1):
+            name = (
+                _text(series.name)
+                if series.name is not None
+                else f"Series {series_index} (no visible name)"
+            )
             points = series.points
-            if name is None or not points or any(point.y.value is None for point in points):
+            if not points or any(point.y.value is None for point in points):
                 continue
             highest = max(points, key=lambda point: point.y.value)
             lowest = min(points, key=lambda point: point.y.value)

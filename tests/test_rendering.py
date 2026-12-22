@@ -3,6 +3,7 @@ from copy import deepcopy
 from app.rendering.dashboard_page import render_dashboard
 from app.schemas.dashboard import DashboardDocument
 from tests.stubs.stub_dashboard import STUB_DOCUMENT
+from tests.stubs.stub_series_names import STUB_SERIES_NAMES
 
 
 def test_estimates_appear_with_visible_provenance_in_summary_and_table() -> None:
@@ -43,3 +44,10 @@ def test_warnings_summary_is_generic_and_renderer_marks_notes_unverified() -> No
     assert "One axis label is unclear." in html
     assert "Warnings (unverified model notes)" in html
     assert "Warnings: One axis label" not in html
+
+
+def test_unnamed_series_fallback_is_marked_in_summary_and_table() -> None:
+    document = DashboardDocument.model_validate(STUB_SERIES_NAMES)
+    html = render_dashboard(document)
+    assert "Series 1 (no visible name)" in html
+    assert "Series 2 (no visible name)" in html

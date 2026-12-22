@@ -1,15 +1,13 @@
-"""Provider selection for the current unconfigured runtime modes."""
+"""Provider selection for recorded and live modes."""
 
 from app.config import Settings
 from app.config import settings as default_settings
-from app.providers.base import ProviderUnavailable
+from app.providers.openai_provider import OpenAIProvider
+from app.providers.recorded_provider import RecordedProvider
 
 
-class UnconfiguredProvider:
-    def extract(self, image: object) -> dict:
-        raise ProviderUnavailable("No extraction provider is configured yet.")
-
-
-def get_provider(settings: Settings = default_settings) -> UnconfiguredProvider:
-    """Return the provider placeholder until a runtime provider is implemented."""
-    return UnconfiguredProvider()
+def get_provider(settings: Settings = default_settings) -> OpenAIProvider | RecordedProvider:
+    """Build the provider selected by DASHBOARD_READER_MODE."""
+    if settings.mode == "live":
+        return OpenAIProvider(settings)
+    return RecordedProvider(settings)

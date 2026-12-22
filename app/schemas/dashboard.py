@@ -97,7 +97,7 @@ class AxisTick(StrictModel):
 class Axis(StrictModel):
     label: TextObservation | None
     unit: Annotated[str, Field(max_length=80)] | None = None
-    scale: Literal["linear", "log", "time", "other"] = "linear"
+    scale: Literal["linear", "log", "time", "other"] | None = None
     categories: list[TextObservation | NumericObservation] = Field(
         default_factory=list, max_length=200
     )
@@ -110,7 +110,7 @@ class ChartPoint(StrictModel):
 
 
 class Series(StrictModel):
-    name: TextObservation
+    name: TextObservation | None = None
     points: list[ChartPoint] = Field(max_length=500)
 
 
@@ -118,14 +118,14 @@ class Chart(StrictModel):
     id: Identifier
     title: TextObservation
     chart_type: Literal["bar", "line", "area", "scatter", "pie", "table", "other"]
-    x_axis: Axis | None
-    y_axis: Axis | None
+    x_axis: Axis | None = None
+    y_axis: Axis | None = None
     series: list[Series] = Field(max_length=100)
 
 
 class DashboardDocument(StrictModel):
     schema_version: Literal["1.0"]
-    title: TextObservation
+    title: TextObservation | None = None
     filters: list[Filter] = Field(default_factory=list, max_length=100)
     kpis: list[KPI] = Field(default_factory=list, max_length=100)
     charts: list[Chart] = Field(default_factory=list, max_length=100)
