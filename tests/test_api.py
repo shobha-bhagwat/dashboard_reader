@@ -213,6 +213,31 @@ def test_missing_file_and_non_multipart_requests_get_safe_400():
         assert response.headers["cache-control"] == "no-store"
 
 
+@pytest.mark.parametrize(
+    ("path", "method", "status"), [("/missing", "get", 404), ("/", "post", 405)]
+)
+def test_framework_http_errors_use_accessible_error_page(path, method, status):
+    response = getattr(client(), method)(path)
+    assert response.status_code == status
+    assert 'role="alert"' in response.text
+    assert "application/json" not in response.headers.get("content-type", "")
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["content-security-policy"].startswith("default-src 'none'")
+
+
+def test_malformed_multipart_uses_accessible_error_page():
+    response = client().post(
+        "/analyze",
+        content=b"--broken\r\nnot a valid multipart body",
+        headers={"Content-Type": "multipart/form-data; boundary=broken"},
+    )
+    assert response.status_code == 400
+    assert 'role="alert"' in response.text
+    assert "application/json" not in response.headers.get("content-type", "")
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["cache-control"] == "no-store"
+
+
 def test_unexpected_image_validation_exception_is_generic_500(monkeypatch):
     import app.main as main_module
 

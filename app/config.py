@@ -24,7 +24,9 @@ class Settings(BaseModel):
 
     @field_validator("model", "reasoning_effort")
     @classmethod
-    def non_blank(cls, value: str) -> str:
+    def non_blank(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
         if not value.strip():
             raise ValueError("must not be blank")
         return value.strip()

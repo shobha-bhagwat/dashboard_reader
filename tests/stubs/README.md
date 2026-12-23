@@ -29,3 +29,8 @@ Run from the repository root in Windows PowerShell:
 
 Open `http://127.0.0.1:8000/` and upload a PNG or JPEG screenshot. No model is
 called.
+
+The live fixture recorder accepts images only from `benchmark/images/` by default.
+For another image, `--outside-repo-output DIR` is required, and `DIR` must resolve
+outside the repository. The image is sent to OpenAI and the saved response must not
+be committed.
