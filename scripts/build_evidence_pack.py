@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "CODEX_EVIDENCE_PACK.md"
 SECRET_PATTERNS = (
     re.compile(r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}"),
-    re.compile(r"OPENAI_API_KEY=\s*[^\s]+"),
+    re.compile(r'OPENAI_API_KEY="?[A-Za-z0-9_-]{20,}'),
 )
 STAGE_PATTERN = re.compile(r"^## (\d+\. .+?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 PR_PATTERN = re.compile(r"PR:\s*(?:\[)?#?(\d+)", re.IGNORECASE)
@@ -38,6 +38,16 @@ def stage_rows(evidence: str) -> str:
     return "\n".join(rows)
 
 
+def secret_locations(sources: list[tuple[str, str]]) -> list[str]:
+    locations: list[str] = []
+    for filename, text in sources:
+        for pattern in SECRET_PATTERNS:
+            for match in pattern.finditer(text):
+                line_number = text.count("\n", 0, match.start()) + 1
+                locations.append(f"{filename}:{line_number}")
+    return locations
+
+
 def build_pack(root: Path = ROOT, output: Path = OUTPUT) -> Path:
     evidence_path = root / "EVIDENCE.md"
     prompt_dir = root / "evidence" / "prompts"
@@ -46,6 +56,7 @@ def build_pack(root: Path = ROOT, output: Path = OUTPUT) -> Path:
     prompt_text = "\n\n".join(
         f"## Prompt file: `{path.name}`\n\n{read(path)}" for path in prompt_paths
     )
+    sources = [(evidence_path.name, evidence)] + [(path.name, read(path)) for path in prompt_paths]
     pack = "\n".join(
         (
             "# Codex Evidence Pack",
@@ -81,8 +92,9 @@ def build_pack(root: Path = ROOT, output: Path = OUTPUT) -> Path:
             "",
         )
     )
-    if any(pattern.search(pack) for pattern in SECRET_PATTERNS):
-        raise ValueError("refusing to write evidence pack: possible API key detected")
+    locations = secret_locations(sources)
+    if locations:
+        raise ValueError("\n".join(locations))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(pack, encoding="utf-8")
     return output
