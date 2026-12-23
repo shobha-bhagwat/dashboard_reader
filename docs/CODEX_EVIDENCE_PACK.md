@@ -3827,6 +3827,134 @@ results. Do not mention Docker, badges or hosted URLs. List every TODO(user) you
 ~~~
 
 
+## Prompt file: `20-evidence-entries.md`
+
+# Prompt 20: Create Evidence Entries
+
+- Date sent: 24 Dec 2026
+- Model / effort: 5.6 Luna / LIGHT
+
+~~~text
+FOR THIS TASK: I am using model 5.6 Luna] at effort LIGHT.
+Evidence task. Edit EVIDENCE.md only. Do not commit. Make no live calls.
+First read EVIDENCE.md and list which stages and tasks already have entries. Then read every
+file in evidence/prompts/. Each file contains one or more prompts that start with
+"FOR THIS TASK: I am using model X at effort Y". Use exactly those labels as I typed them.
+Add entries only for stages and tasks that have none, following the format of the existing
+entries. Do not edit or reorder existing entries. Use only the repository and the notes below.
+If a prompt file's stage is unclear, write TODO(user) and do not guess. Where something is not
+recorded (Codex token counts and durations per task, full Codex replies), say "not captured"
+and do not invent numbers. Say that entries were written in one batch at the end, and that I
+wrote "I" for decisions, manual tests, diff reviews and checks, and that the plan and prompts
+were drafted by me while Codex wrote all the code.
+
+NOTES
+PR map: #1 and #2 stage-1-understand-plan; #3 B1 schema/validation; #4 B2 summary/renderer;
+#5 B3 routes/upload; #6 B4 live provider; #7 test-benchmark; #8 review; #9 ci; #10 ship.
+Models: I used 6 Luna for heavier tasks and 5.6 Luna for small mechanical tasks. Early prompts
+typed "GPT-6 Luna" and "Luna 5.6" (TODO(user): confirm same models). The review (PR #8) ran at
+MEDIUM effort.
+Testing: I did the keyboard-only and NVDA tests myself. Chrome 159.0.8154.108, NVDA 2026.3.2.
+Pages: B2 stub page; B3 upload page, error page, result page. TODO(user): re-check after CSS fix.
+Rules kept: API key only in an environment variable, never in files or prompts; Codex made no
+live calls, I ran every live call locally; only synthetic dashboards committed; my work
+dashboard and a stock-template sample were used locally and never committed.
+B3 findings from my review of Codex's work: uploads spool to a temp file (page wording made
+honest); fragile middleware buffering replaced by required Content-Length (411) and an early 413;
+FastAPI default 422 JSON bypass; unstyled 500 page; CSS link with a doubled quote; Codex skipped
+some accessibility checks, fixed in follow-ups.
+B4: live OpenAI provider (Responses API, one repair attempt, max_retries=0). Live debugging
+showed the model writing bare strings where objects were required (evidence, series name,
+chart title) and null for title/scale. Fixes: schema-generated worked example in the prompt,
+optional fields, fallback series label, timeout 90 to 180 s. Reliability: 2 of 4 valid before;
+16 of 16 after at default effort (71-110 s per call); 4 of 4 at low effort (47-70 s). Runtime
+effort decision: low. Then: estimation prompt, label tolerance, 502 fix (failed repair showed
+a 500), latency prompt (max 12 points per series, short strings): 297 s to about 87 s
+(call 1 invalid 42 s, repair OK 45 s; output tokens about 3,200; reasoning tokens 19-111).
+Test: pytest grew 42 -> 61 -> 79 -> 89 -> 105 -> 109 passed with 1 known warning
+(Starlette/AnyIO BlockingPortal). Benchmark: 3 synthetic images, fixtures are verbatim live
+responses. 4 live runs: A (scorer v1) est_bars 0%, kpi 4/8, printed_bars schema failure;
+B (v1) est_bars 0/4, kpi 4/8, printed_bars valid but scored 0/4 (scorer bug);
+C (v2) est_bars 4/4, kpi 0/8 (scorer bug), printed_bars schema failure;
+D est_bars 4/4 (92.88 s), kpi 0/8, printed_bars schema failure. Corrected replay: est_bars
+4/4, kpi_tiles 8/8, printed_bars 4/4. printed_bars failed schema in 3 of 4 live runs.
+Scorer bugs, each found by comparing the recorded response to the truth file: matching on series
+name though the image prints none; requiring a category for KPIs; same-label KPI items sharing
+one synthetic category (final fix: normalized label plus display text).
+Review (PR #8, report only): 3 findings. Prompt injection covered by prompt wording only
+(documented as a limitation, not fixed); fixture recorder could save responses for any image
+(fixed: restricted to benchmark/images); framework errors skipped the calm error page (fixed).
+Review did not run an accessibility audit or verify package availability. The fixes also changed
+app/config.py (None-safe validator); TODO(user): whether Codex reported it.
+Automate (PR #9): offline CI (ruff, pytest), first run green. Ship (PR #10): release v0.1.0
+published, run-from-source, no Docker (cut). Known gaps: pie header says "axis title not
+visible"; some bar chart values omitted on the sample dashboard; "Series 1 (no visible name)";
+plain-string labels treated as read; the first live call fails validation about half the time and
+the repair attempt rescues it; no audit with visually impaired users; no dependency audit.
+
+At the end, list every TODO(user), and every entry you added, with the prompt files you used.
+
+~~~
+
+
+## Prompt file: `21-evidence-pack.md`
+
+# Prompt 21: Build Evidence Pack
+
+- Date sent: 24 Dec 2026
+- Model / effort: 5.6 Luna / LIGHT
+
+~~~text
+
+FOR THIS TASK: I am using model 5.6 Luna at effort LIGHT.
+Evidence task. Write scripts/build_evidence_pack.py and a test for it. Do not commit.
+Make no live calls.
+The script writes one file, docs/CODEX_EVIDENCE_PACK.md, by copying text, never by retyping it:
+1. a title, the repository URL and a short overview paragraph;
+2. a table of the 8 stages with the PR numbers, the models and efforts, and links, taken from
+   EVIDENCE.md and the prompt files;
+3. EVIDENCE.md in full;
+4. every file in evidence/prompts/ in filename order, verbatim, each under its own heading;
+5. a "What this pack does not contain" section stating: Codex token counts and durations per
+   task were not captured, and full Codex replies were not saved; the application's own token
+   counts and timings appear in the entries where they were recorded;
+6. a "Codex capabilities used" section listing only what the repository evidence shows
+   (for example AGENTS.md, PLANS.md, /review, local tasks with a branch and pull request per task,
+   GitHub Actions CI).
+The script must refuse to write the file and exit non-zero if the combined text matches
+patterns that look like an API key (for example "sk-" followed by 20 or more characters) or the
+text "OPENAI_API_KEY=" followed by a value. The test must cover both the success case and the
+refusal. Run pytest, ruff check and ruff format --check, report the exact results, and tell me
+the command to run the script. List every file changed and what you did not do.
+~~~
+
+
+## Prompt file: `22-evidence-pack-scan-fix.md`
+
+# Prompt 22: Evidence Pack Scan Fix
+
+- Date sent: 24 Dec 2026
+- Model / effort: 5.6 Luna / LIGHT
+
+~~~text
+FOR THIS TASK: I am using model 5.6 Luna] at effort LIGHT.
+Evidence task, small fix. Edit scripts/build_evidence_pack.py and tests/test_build_evidence_pack.py
+only. Do not commit. Make no live calls.
+The script refuses to write the pack with "possible API key detected" because its patterns
+match text that merely describes the patterns, for example the sentence in
+evidence/prompts/21-evidence-pack.md about "OPENAI_API_KEY=" followed by a value. Tighten the
+patterns so they match real key shapes only: "sk-" followed by 20 or more of [A-Za-z0-9_-], and
+OPENAI_API_KEY with an equals sign followed by an optional quote and then 20 or more of
+[A-Za-z0-9_-]. When refusing, print only the file name and line number of each match, never any
+matched text. Do not edit EVIDENCE.md or any prompt file. In the tests, build any key-shaped test
+string at runtime by joining pieces, so that the repository never contains a literal key-shaped
+string. Add tests: descriptive text about the patterns passes; a runtime-built fake key is
+refused and the message shows no matched text. Run pytest, ruff check and ruff format --check
+and report the exact results. List the files changed and what you did not do.
+
+~~~
+
+
 ## Prompt file: `README.md`
 
 # Prompt evidence
