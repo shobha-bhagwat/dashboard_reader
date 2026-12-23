@@ -1,10 +1,17 @@
-"""Strict provenance-aware schema for one extracted dashboard."""
+"""Strict provenance-aware schema for one extracted dashboard.
+
+Label fields accept bare strings and normalize them to read text observations for
+compatibility with inconsistent model output. Series names remain strict. This
+compatibility assumes the text was visibly printed; an invented label can
+therefore be shown as read text. Numeric observations keep their strict
+provenance contract and do not receive this conversion.
+"""
 
 from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
 ShortText = Annotated[str, Field(min_length=1, max_length=500)]
 Identifier = Annotated[
@@ -35,6 +42,15 @@ class TextObservation(StrictModel):
     text: ShortText
     status: Literal["read"]
     bbox: BoundingBox | None = None
+
+
+def _label_observation(value: object) -> object:
+    if isinstance(value, str | int | float) and not isinstance(value, bool):
+        return {"text": str(value), "status": "read"}
+    return value
+
+
+LabelObservation = Annotated[TextObservation, BeforeValidator(_label_observation)]
 
 
 class ReadEvidence(StrictModel):
@@ -80,13 +96,13 @@ NumericObservation = Annotated[
 
 
 class Filter(StrictModel):
-    label: TextObservation
-    value: TextObservation
+    label: LabelObservation
+    value: LabelObservation
 
 
 class KPI(StrictModel):
     id: Identifier
-    label: TextObservation
+    label: LabelObservation
     value: NumericObservation
 
 
@@ -95,17 +111,17 @@ class AxisTick(StrictModel):
 
 
 class Axis(StrictModel):
-    label: TextObservation | None
+    label: LabelObservation | None
     unit: Annotated[str, Field(max_length=80)] | None = None
     scale: Literal["linear", "log", "time", "other"] | None = None
-    categories: list[TextObservation | NumericObservation] = Field(
+    categories: list[LabelObservation | NumericObservation] = Field(
         default_factory=list, max_length=200
     )
     ticks: list[AxisTick] = Field(default_factory=list, max_length=100)
 
 
 class ChartPoint(StrictModel):
-    x: TextObservation | NumericObservation
+    x: LabelObservation | NumericObservation
     y: NumericObservation
 
 
@@ -116,7 +132,7 @@ class Series(StrictModel):
 
 class Chart(StrictModel):
     id: Identifier
-    title: TextObservation
+    title: LabelObservation
     chart_type: Literal["bar", "line", "area", "scatter", "pie", "table", "other"]
     x_axis: Axis | None = None
     y_axis: Axis | None = None
@@ -125,7 +141,7 @@ class Chart(StrictModel):
 
 class DashboardDocument(StrictModel):
     schema_version: Literal["1.0"]
-    title: TextObservation | None = None
+    title: LabelObservation | None = None
     filters: list[Filter] = Field(default_factory=list, max_length=100)
     kpis: list[KPI] = Field(default_factory=list, max_length=100)
     charts: list[Chart] = Field(default_factory=list, max_length=100)

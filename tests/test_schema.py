@@ -2,6 +2,12 @@ import pytest
 from pydantic import ValidationError
 
 from app.schemas.dashboard import DashboardDocument
+from tests.stubs.stub_label_variants import (
+    STUB_NULL_OPTIONAL_AXIS_LABEL,
+    STUB_NULL_POINT_LABEL,
+    STUB_NUMERIC_LABEL,
+    STUB_STRING_LABEL,
+)
 
 
 def document(value: dict) -> dict:
@@ -35,6 +41,63 @@ def read_value(**overrides: object) -> dict:
 def test_valid_read_number_and_dashboard_are_accepted() -> None:
     parsed = DashboardDocument.model_validate(document(read_value()))
     assert parsed.kpis[0].value.status == "read"
+
+
+def test_plain_string_label_fields_are_normalized_to_read_text() -> None:
+    raw = document(read_value())
+    raw["title"] = "Revenue dashboard"
+    raw["kpis"][0]["label"] = "Revenue"
+    raw["charts"] = [
+        {
+            "id": "sales",
+            "title": "Sales",
+            "chart_type": "bar",
+            "series": [],
+            "x_axis": {"label": "Quarter", "categories": ["Q1"], "ticks": []},
+            "y_axis": {"label": None, "ticks": []},
+        }
+    ]
+    parsed = DashboardDocument.model_validate(raw)
+    assert parsed.title.text == "Revenue dashboard"
+    assert parsed.charts[0].title.text == "Sales"
+    assert parsed.charts[0].x_axis.categories[0].text == "Q1"
+
+
+def test_plain_string_numeric_and_series_name_are_rejected() -> None:
+    raw = document(read_value())
+    raw["kpis"][0]["value"] = "125"
+    with pytest.raises(ValidationError):
+        DashboardDocument.model_validate(raw)
+
+
+def test_bare_numeric_chart_point_label_becomes_read_text() -> None:
+    point = DashboardDocument.model_validate(STUB_NUMERIC_LABEL).charts[0].series[0].points[0]
+    assert point.x.text == "2025"
+    assert point.x.status == "read"
+
+
+def test_bare_string_chart_point_label_remains_read_text() -> None:
+    point = DashboardDocument.model_validate(STUB_STRING_LABEL).charts[0].series[0].points[0]
+    assert point.x.text == "2025"
+    assert point.x.status == "read"
+
+
+def test_null_chart_point_label_is_rejected_but_optional_axis_label_is_allowed() -> None:
+    with pytest.raises(ValidationError, match="valid dictionary or instance of TextObservation"):
+        DashboardDocument.model_validate(STUB_NULL_POINT_LABEL)
+    parsed = DashboardDocument.model_validate(STUB_NULL_OPTIONAL_AXIS_LABEL)
+    assert parsed.charts[0].x_axis.label is None
+    raw = document(read_value())
+    raw["charts"] = [
+        {
+            "id": "sales",
+            "title": "Sales",
+            "chart_type": "bar",
+            "series": [{"name": "Revenue", "points": []}],
+        }
+    ]
+    with pytest.raises(ValidationError):
+        DashboardDocument.model_validate(raw)
 
 
 def test_untagged_number_is_rejected() -> None:

@@ -7,7 +7,7 @@ from PIL import Image
 
 from app.config import Settings
 from app.main import create_app
-from app.providers import ProviderUnavailable, get_provider
+from app.providers import ProviderError, ProviderUnavailable, get_provider
 from tests.stubs.stub_dashboard import STUB_DOCUMENT
 
 
@@ -141,6 +141,16 @@ def test_provider_errors_are_safe():
     assert invalid.status_code == 502 and "validation" not in invalid.text.lower()
     unexpected = upload(client(StubProvider(error=RuntimeError("secret"))), png())
     assert unexpected.status_code == 500 and "secret" not in unexpected.text
+
+
+def test_schema_provider_error_returns_calm_502_page():
+    response = upload(
+        client(StubProvider(error=ProviderError("schema validation failed twice", "issues"))),
+        png(),
+    )
+    assert response.status_code == 502
+    assert "could not be interpreted" in response.text
+    assert "schema validation failed twice" not in response.text
 
 
 def test_static_has_security_headers():

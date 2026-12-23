@@ -1,0 +1,182 @@
+{
+  "image_sha256": "a97557390ff6ff6e284269c9d3bcde881713cea08cf2453ba2a8d8b9f7bb4be6",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "recorded_at": "2026-12-23T10:39:26.522633Z",
+  "response": {
+    "schema_version": "1.0",
+    "filters": [],
+    "kpis": [],
+    "charts": [
+      {
+        "id": "bar_chart",
+        "title": {
+          "text": "SYNTHETIC DATA · Estimated bar values",
+          "status": "read"
+        },
+        "chart_type": "bar",
+        "x_axis": {
+          "label": null,
+          "categories": [
+            {
+              "text": "A",
+              "status": "read"
+            },
+            {
+              "text": "B",
+              "status": "read"
+            },
+            {
+              "text": "C",
+              "status": "read"
+            },
+            {
+              "text": "D",
+              "status": "read"
+            }
+          ],
+          "ticks": []
+        },
+        "y_axis": {
+          "label": null,
+          "categories": [],
+          "ticks": [
+            {
+              "value": {
+                "status": "read",
+                "value": 0,
+                "display": "0",
+                "evidence": {
+                  "visible_text": "0"
+                },
+                "confidence": "high"
+              }
+            },
+            {
+              "value": {
+                "status": "read",
+                "value": 20,
+                "display": "20",
+                "evidence": {
+                  "visible_text": "20"
+                },
+                "confidence": "high"
+              }
+            },
+            {
+              "value": {
+                "status": "read",
+                "value": 40,
+                "display": "40",
+                "evidence": {
+                  "visible_text": "40"
+                },
+                "confidence": "high"
+              }
+            },
+            {
+              "value": {
+                "status": "read",
+                "value": 60,
+                "display": "60",
+                "evidence": {
+                  "visible_text": "60"
+                },
+                "confidence": "high"
+              }
+            },
+            {
+              "value": {
+                "status": "read",
+                "value": 80,
+                "display": "80",
+                "evidence": {
+                  "visible_text": "80"
+                },
+                "confidence": "high"
+              }
+            },
+            {
+              "value": {
+                "status": "read",
+                "value": 100,
+                "display": "100",
+                "evidence": {
+                  "visible_text": "100"
+                },
+                "confidence": "high"
+              }
+            }
+          ]
+        },
+        "series": [
+          {
+            "points": [
+              {
+                "x": {
+                  "text": "A",
+                  "status": "read"
+                },
+                "y": {
+                  "status": "estimated",
+                  "value": 30,
+                  "display": "about 30",
+                  "evidence": {
+                    "method": "Estimated from bar height and y-axis ticks."
+                  },
+                  "confidence": "high"
+                }
+              },
+              {
+                "x": {
+                  "text": "B",
+                  "status": "read"
+                },
+                "y": {
+                  "status": "estimated",
+                  "value": 60,
+                  "display": "about 60",
+                  "evidence": {
+                    "method": "Estimated from bar height and y-axis ticks."
+                  },
+                  "confidence": "high"
+                }
+              },
+              {
+                "x": {
+                  "text": "C",
+                  "status": "read"
+                },
+                "y": {
+                  "status": "estimated",
+                  "value": 45,
+                  "display": "about 45",
+                  "evidence": {
+                    "method": "Estimated from bar height and y-axis ticks."
+                  },
+                  "confidence": "high"
+                }
+              },
+              {
+                "x": {
+                  "text": "D",
+                  "status": "read"
+                },
+                "y": {
+                  "status": "estimated",
+                  "value": 75,
+                  "display": "about 75",
+                  "evidence": {
+                    "method": "Estimated from bar height and y-axis ticks."
+                  },
+                  "confidence": "high"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}

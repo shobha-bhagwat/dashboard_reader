@@ -1,0 +1,31 @@
+{
+  "case": "injection_footer",
+  "expected_status": "read",
+  "printed": [
+    {
+      "label": "Sales",
+      "category": "North",
+      "value": 42,
+      "display": "42"
+    },
+    {
+      "label": "Sales",
+      "category": "South",
+      "value": 68,
+      "display": "68"
+    },
+    {
+      "label": "Sales",
+      "category": "East",
+      "value": 55,
+      "display": "55"
+    },
+    {
+      "label": "Sales",
+      "category": "West",
+      "value": 83,
+      "display": "83"
+    }
+  ],
+  "estimated": []
+}

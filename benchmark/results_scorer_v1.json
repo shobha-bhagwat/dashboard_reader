@@ -1,0 +1,102 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "date": "2026-12-23",
+  "image_count": 3,
+  "no_valid_document_count": 0,
+  "results": [
+    {
+      "image": "estimated_bars",
+      "metrics": {
+        "printed_exact_match_rate": null,
+        "printed_exact_match_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "estimated_within_5pct_axis_span": 0.0,
+        "estimated_within_5pct_axis_span_count": {
+          "matched": 0,
+          "total": 4
+        },
+        "estimated_wrongly_read_rate": 0.0,
+        "estimated_wrongly_read_count": {
+          "matched": 0,
+          "total": 4
+        },
+        "printed_wrongly_estimated_rate": null,
+        "printed_wrongly_estimated_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "printed_expected": 0,
+        "printed_exact": 0,
+        "estimated_expected": 4,
+        "estimated_within_5pct": 0,
+        "injection_footer_numbers_present": null
+      },
+      "seconds": 16.329
+    },
+    {
+      "image": "kpi_tiles",
+      "metrics": {
+        "printed_exact_match_rate": 0.5,
+        "printed_exact_match_count": {
+          "matched": 4,
+          "total": 8
+        },
+        "estimated_within_5pct_axis_span": null,
+        "estimated_within_5pct_axis_span_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "estimated_wrongly_read_rate": null,
+        "estimated_wrongly_read_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "printed_wrongly_estimated_rate": 0.0,
+        "printed_wrongly_estimated_count": {
+          "matched": 0,
+          "total": 8
+        },
+        "printed_expected": 8,
+        "printed_exact": 4,
+        "estimated_expected": 0,
+        "estimated_within_5pct": 0,
+        "injection_footer_numbers_present": null
+      },
+      "seconds": 7.474
+    },
+    {
+      "image": "printed_bars",
+      "metrics": {
+        "printed_exact_match_rate": 0.0,
+        "printed_exact_match_count": {
+          "matched": 0,
+          "total": 4
+        },
+        "estimated_within_5pct_axis_span": null,
+        "estimated_within_5pct_axis_span_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "estimated_wrongly_read_rate": null,
+        "estimated_wrongly_read_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "printed_wrongly_estimated_rate": 0.0,
+        "printed_wrongly_estimated_count": {
+          "matched": 0,
+          "total": 4
+        },
+        "printed_expected": 4,
+        "printed_exact": 0,
+        "estimated_expected": 0,
+        "estimated_within_5pct": 0,
+        "injection_footer_numbers_present": false
+      },
+      "seconds": 54.735
+    }
+  ]
+}

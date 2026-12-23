@@ -3,6 +3,19 @@
 Files named `stub_*` in this directory are hand-written fakes for unit tests.
 They are not model responses, must never be used as recorded fixtures, and must
 never be counted in benchmarks.
+
+`stub_benchmark_truth.json` and `stub_benchmark_document.json` are hand-made
+scorer test inputs. They are test-only fakes, not model responses or benchmark
+fixtures.
+
+`stub_estimated_charts.py` is hand-made pie and bar estimate data for summary
+and renderer tests. It is not a recorded response or benchmark fixture.
+
+`stub_label_variants.py` contains hand-made chart documents with numeric,
+string, and null point labels plus a null optional axis label for schema tests.
+
+`stub_scorer_series.py` builds hand-made named and unnamed chart series for
+scorer category matching tests. It is not a model response or benchmark fixture.
 # Stub demo server
 
 This local demo uses hand-written fake dashboard data. **All output is FAKE.**
