@@ -12,6 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import Settings, settings
 from app.providers import ExtractionProvider, ProviderError, ProviderUnavailable, get_provider
@@ -72,6 +73,10 @@ def create_app(config: Settings = settings) -> FastAPI:
     @app.exception_handler(RequestValidationError)
     async def request_validation_error(_request: Request, _exc: RequestValidationError):
         return error("request_invalid", 400)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(_request: Request, exc: StarletteHTTPException):
+        return error("request_invalid", exc.status_code)
 
     @app.get("/", response_class=HTMLResponse)
     async def upload_page() -> str:
