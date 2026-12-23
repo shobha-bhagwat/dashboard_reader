@@ -447,6 +447,18 @@ removing build\bdist.win-amd64\wheel
 Successfully built dashboard_reader-0.1.0.tar.gz and dashboard_reader-0.1.0-py3-none-any.whl
 ~~~
 
+### Build B4: live OpenAI provider
+
+- **Goal:** Implement and stabilize the live Responses API provider, schema repair, estimation provenance, and latency behavior.
+- **Prompt summary:** User requested the live provider, one repair attempt, prompt/schema fixes, estimation rules, label tolerance, timeout changes, and latency reduction.
+- **Model:** 6 Luna
+- **Reasoning effort:** HIGH, MEDIUM, and LIGHT exactly as supplied across the B4 prompts.
+- **Why:** I used the supplied effort labels for the live-provider work and its follow-ups.
+- **Codex features used:** Codex-assisted code editing and offline tests; Codex made no live calls. I ran every live call locally.
+- **Artifacts:** [app/providers/](app/providers/); [tests/](tests/); PR [#6](https://github.com/shobha-bhagwat/dashboard_reader/pull/6).
+- **Results:** Reliability improved from 2/4 valid before fixes to 16/16 at default effort and 4/4 at low effort. The runtime effort decision was low. A latency run reduced about 297 seconds to about 87 seconds; output tokens were about 3,200 and reasoning tokens 19–111 for that run. Codex token counts and durations per task: not captured. Full Codex replies: not captured.
+- **Decisions and limitations:** I chose low runtime effort. One repair attempt and `max_retries=0` remain. Prompt injection is a documented limitation, not fixed.
+
 ## 4. Test
 
 ### Task: [add task name]
@@ -460,6 +472,18 @@ Successfully built dashboard_reader-0.1.0.tar.gz and dashboard_reader-0.1.0-py3-
 - **Artifacts:** [link fixtures, reports, commits, PR]
 - **Commits / PRs / check output:** [add exact commands and actual output]
 
+### Test-stage benchmark generation, live runs, and scorer fixes
+
+- **Goal:** Generate synthetic benchmark inputs, capture verbatim live responses locally, replay them offline, fix scorer matching bugs, and record benchmark results.
+- **Prompt summary:** User requested the benchmark/scorer work and follow-up fixes for printed bars, KPI tiles, and recorded-response replay. Codex made no live calls; I ran every live call locally.
+- **Model:** 6 Luna for the benchmark and scorer tasks; 5.6 Luna for small mechanical tasks where supplied; early labels include “GPT-6 Luna” and “Luna 5.6” (TODO(user): confirm same models).
+- **Reasoning effort:** MEDIUM for the benchmark/scorer tasks; LIGHT for small mechanical tasks; not captured for any task where it was not supplied.
+- **Why:** I used the supplied effort labels and matched the small follow-ups to their stated scope.
+- **Codex features used:** Codex-assisted code editing and offline test/replay runs; no live model calls.
+- **Artifacts:** [benchmark/](benchmark/); [scripts/](scripts/); [fixtures/recorded/](fixtures/recorded/); [docs/BENCHMARK.md](docs/BENCHMARK.md); PR [#7](https://github.com/shobha-bhagwat/dashboard_reader/pull/7).
+- **Checks and results:** pytest grew 79 -> 89 -> 105 -> 109 passed with 1 known Starlette/AnyIO BlockingPortal warning. Four live runs and a corrected replay produced est_bars 4/4, kpi_tiles 8/8, and printed_bars 4/4. Codex token counts and durations per task: not captured. Full Codex replies: not captured.
+- **Decisions and review:** I found and corrected scorer bugs for unnamed chart series, KPI categories, and same-label KPI items. Fixtures are verbatim live responses; only synthetic dashboards were committed. My work dashboard and a stock-template sample were used locally and never committed.
+
 ## 5. Review
 
 ### Task: [add task name]
@@ -472,6 +496,18 @@ Successfully built dashboard_reader-0.1.0.tar.gz and dashboard_reader-0.1.0-py3-
 - **Codex features used:** [record feature or not used and why]
 - **Artifacts:** [link findings, fixes, commits, PR]
 - **Commits / PRs / check output:** [add review evidence and actual output]
+
+### Repository security and accessibility review
+
+- **Goal:** Review uploads, prompt injection, rendering, secrets/logging, accessibility, error paths, and dependencies; then address the actionable findings.
+- **Prompt summary:** User requested a report-only whole-repository review followed by fixes for fixture capture scope and calm framework error pages.
+- **Model:** 6 Luna
+- **Reasoning effort:** MEDIUM
+- **Why:** The review prompt supplied this model and effort.
+- **Codex features used:** Codex-assisted repository review and code editing; no live calls.
+- **Artifacts:** Review findings and fixes in the repository; PR [#8](https://github.com/shobha-bhagwat/dashboard_reader/pull/8).
+- **Findings and checks:** Three findings were reported. Prompt injection remains covered by prompt wording only and is documented as a limitation, not fixed. Fixture recording was restricted to benchmark/images; framework errors now use the calm error page. The review did not run an accessibility audit or verify package availability. I did not claim either check passed. The fixes also changed [app/config.py](app/config.py) with a None-safe validator; TODO(user): confirm whether Codex reported this change.
+- **Codex token counts and durations per task:** not captured. **Full Codex replies:** not captured.
 
 ### Manual accessibility review: generated stub dashboard
 
@@ -507,6 +543,17 @@ Successfully built dashboard_reader-0.1.0.tar.gz and dashboard_reader-0.1.0-py3-
 - **Artifacts:** [link documentation, commits, PR]
 - **Commits / PRs / check output:** [add actual output if checks were run]
 
+### Documentation and evidence capture
+
+- **Goal:** Capture lifecycle evidence and align documentation with the recorded benchmark, build, review, and release work.
+- **Prompt summary:** User requested documentation-only evidence capture using repository files and supplied notes.
+- **Model:** 5.6 Luna
+- **Reasoning effort:** LIGHT
+- **Why:** This was a small mechanical documentation task.
+- **Codex features used:** Codex-assisted documentation editing; no live calls.
+- **Artifacts:** [EVIDENCE.md](EVIDENCE.md); [docs/BENCHMARK.md](docs/BENCHMARK.md); PR [#7](https://github.com/shobha-bhagwat/dashboard_reader/pull/7).
+- **Checks:** No code checks or live calls. Codex token counts and durations per task: not captured. Full Codex replies: not captured.
+
 ## 7. Ship
 
 ### Task: [add task name]
@@ -520,6 +567,18 @@ Successfully built dashboard_reader-0.1.0.tar.gz and dashboard_reader-0.1.0-py3-
 - **Artifacts:** [link release, commit, PR]
 - **Commits / PRs / check output:** [add release evidence and exact output]
 
+### Release v0.1.0
+
+- **Goal:** Publish the source release and record how to run it, benchmark results, and known limitations.
+- **Prompt summary:** User requested release notes for v0.1.0 using repository files only, with no Docker image.
+- **Model:** 5.6 Luna
+- **Reasoning effort:** Light
+- **Why:** User supplied this model and effort for the small release-documentation task.
+- **Codex features used:** Codex-assisted documentation editing; no live calls.
+- **Artifacts:** [RELEASE_NOTES.md](RELEASE_NOTES.md); PR [#10](https://github.com/shobha-bhagwat/dashboard_reader/pull/10).
+- **Result:** Release v0.1.0 was published and is run from source. Docker was cut. Known gaps include incomplete sample bar values, unnamed series labels, plain-string labels treated as read, intermittent first-call validation failures rescued by repair, no visually impaired user audit, and no dependency audit.
+- **Checks:** Version matched v0.1.0. Codex token counts and durations per task: not captured. Full Codex replies: not captured.
+
 ## 8. Automate
 
 ### Task: [add task name]
@@ -532,6 +591,17 @@ Successfully built dashboard_reader-0.1.0.tar.gz and dashboard_reader-0.1.0-py3-
 - **Codex features used:** [record feature or not used and why]
 - **Artifacts:** [link workflow, commits, PR]
 - **Commits / PRs / check output:** [add exact CI run and output]
+
+### Offline CI workflow
+
+- **Goal:** Add offline GitHub Actions checks for Ruff and pytest on Python 3.13 with read-only contents permission.
+- **Prompt summary:** User requested `.github/workflows/ci.yml`, no secrets or live mode, and current major versions of checkout/setup-python.
+- **Model:** 5.6 Luna
+- **Reasoning effort:** LIGHT
+- **Why:** User described this as a small automation task.
+- **Codex features used:** Codex-assisted workflow editing; no live calls.
+- **Artifacts:** [.github/workflows/ci.yml](.github/workflows/ci.yml); PR [#9](https://github.com/shobha-bhagwat/dashboard_reader/pull/9).
+- **Checks:** First offline run was green: Ruff and pytest. I could not verify action versions or run GitHub Actions offline; I checked the first GitHub run. Codex token counts and durations per task: not captured. Full Codex replies: not captured.
 
 ### Task: B3 — HTTP routes and accessible upload page
 
@@ -608,3 +678,24 @@ Successfully built dashboard_reader-0.1.0.tar.gz and dashboard_reader-0.1.0-py3-
    Starlette upgrade is planned for the Review stage.
 10. **Prompt files:** `10-build-b3-routes-upload.md`, `11-build-b3-followup.md`.
 11. **Commits and PR:** to be added. PR link: [https://github.com/shobha-bhagwat/dashboard_reader/pull/5].
+
+## Evidence update note
+
+Entries above were written in one batch. I wrote “I” for decisions, manual tests, diff reviews, and checks. The plan and prompts were drafted by me while Codex wrote all the code. For this evidence task, the supplied label was: `FOR THIS TASK: I am using model 5.6 Luna] at effort LIGHT.`
+
+### Entries added and prompt files used
+
+- Build B4: live OpenAI provider — `13-build-b4-live-provider.md`, `14-build-latency.md`.
+- Test-stage benchmark generation, live runs, and scorer fixes — `15-updates-to-build.md`.
+- Repository security and accessibility review — `16-review.md`, `17-review-fixes.md`.
+- Documentation and evidence capture — `12-build-b3-documentation-capture.md`.
+- Offline CI workflow — `18-automate-ci.md`.
+- Release v0.1.0 — `19-ship-release.md`.
+
+### TODO(user)
+
+- Confirmed from the picker: 6 Luna and 5.6 Luna are the two models I used. Early prompts typed them as 'GPT-6 Luna' and 'Luna 5.6'.
+- Not re-checked after the CSS fix; the earlier keyboard and NVDA passes were before it.
+- Confirm whether Codex reported the `app/config.py` None-safe validator change.
+- Not mentioned in Codex's summary; I found it in the git diff and judged it a small related fix.
+- Not verified by the review itself. The green CI run (PR #9) installed the pinned dependencies from the package index on a clean runner, and pip check reported. No dependency vulnerability audit was run.
