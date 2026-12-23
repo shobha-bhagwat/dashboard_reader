@@ -13,6 +13,9 @@ and renderer tests. It is not a recorded response or benchmark fixture.
 
 `stub_label_variants.py` contains hand-made chart documents with numeric,
 string, and null point labels plus a null optional axis label for schema tests.
+
+`stub_scorer_series.py` builds hand-made named and unnamed chart series for
+scorer category matching tests. It is not a model response or benchmark fixture.
 # Stub demo server
 
 This local demo uses hand-written fake dashboard data. **All output is FAKE.**

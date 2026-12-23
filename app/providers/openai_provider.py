@@ -63,7 +63,7 @@ class OpenAIProvider:
         for attempt in range(2):
             started = time.monotonic()
             try:
-                text = self._request(client, data_url, repair_message)
+                text, usage = self._request(client, data_url, repair_message)
             except _UNAVAILABLE_ERRORS as exc:
                 self._log("unavailable", type(exc).__name__, time.monotonic() - started)
                 raise ProviderUnavailable("The OpenAI service is temporarily unavailable.") from exc
@@ -79,11 +79,11 @@ class OpenAIProvider:
                 if not isinstance(result, dict):
                     raise ValueError("$: expected a JSON object")
                 DashboardDocument.model_validate(result)
-                self._log("ok", "none", time.monotonic() - started)
+                self._log("ok", "none", time.monotonic() - started, usage)
                 return result
             except (json.JSONDecodeError, ValidationError, ValueError) as exc:
                 summary = _collapse_issues(exc)
-                self._log("invalid_output", type(exc).__name__, time.monotonic() - started)
+                self._log("invalid_output", type(exc).__name__, time.monotonic() - started, usage)
                 if attempt == 0:
                     repair_message = (
                         "Correct the JSON using these validation issues and return corrected "
@@ -100,7 +100,9 @@ class OpenAIProvider:
                     ) from exc
         raise ProviderError("The OpenAI response did not match the dashboard schema.")
 
-    def _request(self, client: Any, image_url: str, repair_message: str | None) -> str:
+    def _request(
+        self, client: Any, image_url: str, repair_message: str | None
+    ) -> tuple[str, dict[str, int | str]]:
         content: list[dict[str, str]] = [
             {"type": "input_text", "text": EXTRACTION_PROMPT},
             {"type": "input_image", "image_url": image_url},
@@ -116,13 +118,45 @@ class OpenAIProvider:
         if self.config.reasoning_effort:
             arguments["reasoning"] = {"effort": self.config.reasoning_effort}
         response = client.responses.create(**arguments)
-        return response.output_text
+        return response.output_text, _usage_counts(getattr(response, "usage", None))
 
     @staticmethod
-    def _log(status: str, error_kind: str, elapsed: float) -> None:
+    def _log(
+        status: str,
+        error_kind: str,
+        elapsed: float,
+        usage: dict[str, int | str] | None = None,
+    ) -> None:
+        usage = usage or {"input_tokens": "n/a", "output_tokens": "n/a", "reasoning_tokens": "n/a"}
         logger.info(
-            "provider status=%s error_kind=%s elapsed_seconds=%.3f", status, error_kind, elapsed
+            "provider status=%s error_kind=%s elapsed_seconds=%.3f "
+            "input_tokens=%s output_tokens=%s reasoning_tokens=%s",
+            status,
+            error_kind,
+            elapsed,
+            usage["input_tokens"],
+            usage["output_tokens"],
+            usage["reasoning_tokens"],
         )
+
+
+def _usage_counts(usage: Any) -> dict[str, int | str]:
+    def count(value: Any) -> int | str:
+        return value if isinstance(value, int) and not isinstance(value, bool) else "n/a"
+
+    details = _field(usage, "output_tokens_details")
+    reasoning = _field(details, "reasoning_tokens")
+    if reasoning is None:
+        reasoning = _field(usage, "reasoning_tokens")
+    return {
+        "input_tokens": count(_field(usage, "input_tokens")),
+        "output_tokens": count(_field(usage, "output_tokens")),
+        "reasoning_tokens": count(reasoning),
+    }
+
+
+def _field(value: Any, name: str) -> Any:
+    return value.get(name) if isinstance(value, dict) else getattr(value, name, None)
 
 
 def _validation_summary(error: Exception) -> str:

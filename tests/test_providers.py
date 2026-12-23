@@ -21,8 +21,9 @@ from tests.stubs.stub_series_names import STUB_SERIES_NAMES
 
 
 class Response:
-    def __init__(self, output_text):
+    def __init__(self, output_text, usage=None):
         self.output_text = output_text
+        self.usage = usage
 
 
 class FakeResponses:
@@ -35,6 +36,8 @@ class FakeResponses:
         output = self.outputs.pop(0)
         if isinstance(output, Exception):
             raise output
+        if isinstance(output, Response):
+            return output
         return Response(output)
 
 
@@ -66,6 +69,37 @@ def test_successful_extraction_uses_json_mode_and_image_data_url(monkeypatch):
     call = client.responses.calls[0]
     assert call["text"] == {"format": {"type": "json_object"}}
     assert call["input"][0]["content"][1]["image_url"].startswith("data:image/png;base64,")
+
+
+def test_provider_log_records_token_counts_without_response_text(monkeypatch, caplog):
+    from types import SimpleNamespace
+
+    monkeypatch.setenv("OPENAI_API_KEY", "fake-do-not-log")
+    response_text = json.dumps(STUB_DOCUMENT) + " PRIVATE RESPONSE CONTENT"
+    response = Response(
+        response_text.replace(" PRIVATE RESPONSE CONTENT", ""),
+        usage=SimpleNamespace(
+            input_tokens=123,
+            output_tokens=45,
+            output_tokens_details=SimpleNamespace(reasoning_tokens=7),
+        ),
+    )
+    caplog.set_level(logging.INFO, logger="app.providers.openai_provider")
+    provider(FakeClient([response])).extract(image())
+    assert "input_tokens=123" in caplog.text
+    assert "output_tokens=45" in caplog.text
+    assert "reasoning_tokens=7" in caplog.text
+    assert "PRIVATE RESPONSE CONTENT" not in caplog.text
+    assert json.dumps(STUB_DOCUMENT) not in caplog.text
+
+
+def test_missing_provider_token_counts_are_logged_as_na(monkeypatch, caplog):
+    monkeypatch.setenv("OPENAI_API_KEY", "fake-do-not-log")
+    caplog.set_level(logging.INFO, logger="app.providers.openai_provider")
+    provider(FakeClient([Response(json.dumps(STUB_DOCUMENT))])).extract(image())
+    assert "input_tokens=n/a" in caplog.text
+    assert "output_tokens=n/a" in caplog.text
+    assert "reasoning_tokens=n/a" in caplog.text
 
 
 def test_invalid_json_then_valid_retries_exactly_once(monkeypatch):

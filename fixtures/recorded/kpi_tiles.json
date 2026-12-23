@@ -1,0 +1,146 @@
+{
+  "image_sha256": "ab7875a95bc5bbfa272df4cf1bf5717afbb3954a64ce939bc3f987f8c2f23ea7",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "recorded_at": "2026-12-23T10:39:34.464508Z",
+  "response": {
+    "schema_version": "1.0",
+    "title": {
+      "text": "SYNTHETIC DATA · KPI tiles",
+      "status": "read"
+    },
+    "filters": [],
+    "kpis": [
+      {
+        "id": "revenue",
+        "label": {
+          "text": "Revenue",
+          "status": "read"
+        },
+        "value": {
+          "status": "read",
+          "value": 12450,
+          "display": "$12,450",
+          "evidence": {
+            "visible_text": "$12,450"
+          },
+          "confidence": "high"
+        }
+      },
+      {
+        "id": "revenue_change",
+        "label": {
+          "text": "Revenue",
+          "status": "read"
+        },
+        "value": {
+          "status": "read",
+          "value": 8,
+          "display": "+8%",
+          "evidence": {
+            "visible_text": "+8%"
+          },
+          "confidence": "high"
+        }
+      },
+      {
+        "id": "orders",
+        "label": {
+          "text": "Orders",
+          "status": "read"
+        },
+        "value": {
+          "status": "read",
+          "value": 320,
+          "display": "320",
+          "evidence": {
+            "visible_text": "320"
+          },
+          "confidence": "high"
+        }
+      },
+      {
+        "id": "orders_change",
+        "label": {
+          "text": "Orders",
+          "status": "read"
+        },
+        "value": {
+          "status": "read",
+          "value": 5,
+          "display": "+5%",
+          "evidence": {
+            "visible_text": "+5%"
+          },
+          "confidence": "high"
+        }
+      },
+      {
+        "id": "customers",
+        "label": {
+          "text": "Customers",
+          "status": "read"
+        },
+        "value": {
+          "status": "read",
+          "value": 210,
+          "display": "210",
+          "evidence": {
+            "visible_text": "210"
+          },
+          "confidence": "high"
+        }
+      },
+      {
+        "id": "customers_change",
+        "label": {
+          "text": "Customers",
+          "status": "read"
+        },
+        "value": {
+          "status": "read",
+          "value": 12,
+          "display": "+12%",
+          "evidence": {
+            "visible_text": "+12%"
+          },
+          "confidence": "high"
+        }
+      },
+      {
+        "id": "returns",
+        "label": {
+          "text": "Returns",
+          "status": "read"
+        },
+        "value": {
+          "status": "read",
+          "value": 14,
+          "display": "14",
+          "evidence": {
+            "visible_text": "14"
+          },
+          "confidence": "high"
+        }
+      },
+      {
+        "id": "returns_change",
+        "label": {
+          "text": "Returns",
+          "status": "read"
+        },
+        "value": {
+          "status": "read",
+          "value": -2,
+          "display": "-2%",
+          "evidence": {
+            "visible_text": "-2%"
+          },
+          "confidence": "high"
+        }
+      }
+    ],
+    "charts": [],
+    "warnings": []
+  }
+}

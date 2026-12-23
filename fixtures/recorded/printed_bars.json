@@ -1,0 +1,119 @@
+{
+  "image_sha256": "ba0bc2a801705212e8f26e300dc817fc9e5ebf89f304b8b1b1ce6fe52d8d1997",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "recorded_at": "2026-12-23T10:07:35.671238Z",
+  "response": {
+    "schema_version": "1.0",
+    "title": {
+      "text": "SYNTHETIC DATA · Printed bar values",
+      "status": "read"
+    },
+    "filters": [],
+    "kpis": [],
+    "charts": [
+      {
+        "id": "bar_chart",
+        "title": {
+          "text": "SYNTHETIC DATA · Printed bar values",
+          "status": "read"
+        },
+        "chart_type": "bar",
+        "x_axis": {
+          "label": null,
+          "categories": [
+            {
+              "text": "North",
+              "status": "read"
+            },
+            {
+              "text": "South",
+              "status": "read"
+            },
+            {
+              "text": "East",
+              "status": "read"
+            },
+            {
+              "text": "West",
+              "status": "read"
+            }
+          ],
+          "ticks": []
+        },
+        "y_axis": {
+          "label": null,
+          "categories": [],
+          "ticks": []
+        },
+        "series": [
+          {
+            "points": [
+              {
+                "x": {
+                  "text": "North",
+                  "status": "read"
+                },
+                "y": {
+                  "status": "read",
+                  "value": 42,
+                  "display": "42",
+                  "evidence": {
+                    "visible_text": "42"
+                  },
+                  "confidence": "high"
+                }
+              },
+              {
+                "x": {
+                  "text": "South",
+                  "status": "read"
+                },
+                "y": {
+                  "status": "read",
+                  "value": 68,
+                  "display": "68",
+                  "evidence": {
+                    "visible_text": "68"
+                  },
+                  "confidence": "high"
+                }
+              },
+              {
+                "x": {
+                  "text": "East",
+                  "status": "read"
+                },
+                "y": {
+                  "status": "read",
+                  "value": 55,
+                  "display": "55",
+                  "evidence": {
+                    "visible_text": "55"
+                  },
+                  "confidence": "high"
+                }
+              },
+              {
+                "x": {
+                  "text": "West",
+                  "status": "read"
+                },
+                "y": {
+                  "status": "read",
+                  "value": 83,
+                  "display": "83",
+                  "evidence": {
+                    "visible_text": "83"
+                  },
+                  "confidence": "high"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}

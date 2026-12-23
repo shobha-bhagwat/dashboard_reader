@@ -1,0 +1,55 @@
+{
+  "case": "kpi",
+  "expected_status": "read",
+  "printed": [
+    {
+      "label": "Revenue",
+      "category": "value",
+      "value": "$12,450",
+      "display": "$12,450"
+    },
+    {
+      "label": "Revenue",
+      "category": "change",
+      "value": "+8%",
+      "display": "+8%"
+    },
+    {
+      "label": "Orders",
+      "category": "value",
+      "value": "320",
+      "display": "320"
+    },
+    {
+      "label": "Orders",
+      "category": "change",
+      "value": "+5%",
+      "display": "+5%"
+    },
+    {
+      "label": "Customers",
+      "category": "value",
+      "value": "210",
+      "display": "210"
+    },
+    {
+      "label": "Customers",
+      "category": "change",
+      "value": "+12%",
+      "display": "+12%"
+    },
+    {
+      "label": "Returns",
+      "category": "value",
+      "value": "14",
+      "display": "14"
+    },
+    {
+      "label": "Returns",
+      "category": "change",
+      "value": "-2%",
+      "display": "-2%"
+    }
+  ],
+  "estimated": []
+}

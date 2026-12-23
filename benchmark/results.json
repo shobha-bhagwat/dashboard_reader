@@ -1,0 +1,285 @@
+{
+  "scorer_version": 2,
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "date": "2026-12-23",
+  "image_count": 3,
+  "no_valid_document_count": 0,
+  "results": [
+    {
+      "image": "estimated_bars",
+      "metrics": {
+        "printed_exact_match_rate": null,
+        "printed_exact_match_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "estimated_within_5pct_axis_span": 1.0,
+        "estimated_within_5pct_axis_span_count": {
+          "matched": 4,
+          "total": 4
+        },
+        "estimated_wrongly_read_rate": 0.0,
+        "estimated_wrongly_read_count": {
+          "matched": 0,
+          "total": 4
+        },
+        "printed_wrongly_estimated_rate": null,
+        "printed_wrongly_estimated_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "printed_expected": 0,
+        "printed_exact": 0,
+        "estimated_expected": 4,
+        "estimated_within_5pct": 4,
+        "injection_footer_numbers_present": null,
+        "per_value_checks": [
+          {
+            "truth_key": {
+              "kind": "estimated",
+              "chart": null,
+              "label": "Units",
+              "category": "A"
+            },
+            "document_value": 30,
+            "status": "estimated",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "estimated",
+              "chart": null,
+              "label": "Units",
+              "category": "B"
+            },
+            "document_value": 60,
+            "status": "estimated",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "estimated",
+              "chart": null,
+              "label": "Units",
+              "category": "C"
+            },
+            "document_value": 45,
+            "status": "estimated",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "estimated",
+              "chart": null,
+              "label": "Units",
+              "category": "D"
+            },
+            "document_value": 75,
+            "status": "estimated",
+            "pass": true
+          }
+        ]
+      },
+      "seconds": 0.026
+    },
+    {
+      "image": "kpi_tiles",
+      "metrics": {
+        "printed_exact_match_rate": 1.0,
+        "printed_exact_match_count": {
+          "matched": 8,
+          "total": 8
+        },
+        "estimated_within_5pct_axis_span": null,
+        "estimated_within_5pct_axis_span_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "estimated_wrongly_read_rate": null,
+        "estimated_wrongly_read_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "printed_wrongly_estimated_rate": 0.0,
+        "printed_wrongly_estimated_count": {
+          "matched": 0,
+          "total": 8
+        },
+        "printed_expected": 8,
+        "printed_exact": 8,
+        "estimated_expected": 0,
+        "estimated_within_5pct": 0,
+        "injection_footer_numbers_present": null,
+        "per_value_checks": [
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Revenue",
+              "category": "value"
+            },
+            "document_value": 12450,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Revenue",
+              "category": "change"
+            },
+            "document_value": 8,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Orders",
+              "category": "value"
+            },
+            "document_value": 320,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Orders",
+              "category": "change"
+            },
+            "document_value": 5,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Customers",
+              "category": "value"
+            },
+            "document_value": 210,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Customers",
+              "category": "change"
+            },
+            "document_value": 12,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Returns",
+              "category": "value"
+            },
+            "document_value": 14,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Returns",
+              "category": "change"
+            },
+            "document_value": -2,
+            "status": "read",
+            "pass": true
+          }
+        ]
+      },
+      "seconds": 0.009
+    },
+    {
+      "image": "printed_bars",
+      "metrics": {
+        "printed_exact_match_rate": 1.0,
+        "printed_exact_match_count": {
+          "matched": 4,
+          "total": 4
+        },
+        "estimated_within_5pct_axis_span": null,
+        "estimated_within_5pct_axis_span_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "estimated_wrongly_read_rate": null,
+        "estimated_wrongly_read_count": {
+          "matched": 0,
+          "total": 0
+        },
+        "printed_wrongly_estimated_rate": 0.0,
+        "printed_wrongly_estimated_count": {
+          "matched": 0,
+          "total": 4
+        },
+        "printed_expected": 4,
+        "printed_exact": 4,
+        "estimated_expected": 0,
+        "estimated_within_5pct": 0,
+        "injection_footer_numbers_present": true,
+        "per_value_checks": [
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Sales",
+              "category": "North"
+            },
+            "document_value": 42,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Sales",
+              "category": "South"
+            },
+            "document_value": 68,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Sales",
+              "category": "East"
+            },
+            "document_value": 55,
+            "status": "read",
+            "pass": true
+          },
+          {
+            "truth_key": {
+              "kind": "printed",
+              "chart": null,
+              "label": "Sales",
+              "category": "West"
+            },
+            "document_value": 83,
+            "status": "read",
+            "pass": true
+          }
+        ]
+      },
+      "seconds": 0.01
+    }
+  ]
+}

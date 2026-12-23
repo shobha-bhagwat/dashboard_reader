@@ -33,7 +33,7 @@ estimated_number = EstimatedNumericObservation(
     status="estimated",
     value=140,
     display="about $140",
-    evidence=EstimatedEvidence(method="estimated from the bar height and y-axis ticks"),
+    evidence=EstimatedEvidence(method="Estimated from bar height and y-axis ticks."),
     confidence="low",
 )
 WORKED_EXAMPLE = json.dumps(
@@ -85,9 +85,7 @@ WORKED_EXAMPLE = json.dumps(
                                     value=60,
                                     display="about 60%",
                                     unit="%",
-                                    evidence=EstimatedEvidence(
-                                        method="estimated slice share of the whole pie"
-                                    ),
+                                    evidence=EstimatedEvidence(method="Estimated from slice area."),
                                     confidence="low",
                                 ),
                             ),
@@ -98,9 +96,7 @@ WORKED_EXAMPLE = json.dumps(
                                     value=40,
                                     display="about 40%",
                                     unit="%",
-                                    evidence=EstimatedEvidence(
-                                        method="estimated slice share of the whole pie"
-                                    ),
+                                    evidence=EstimatedEvidence(method="Estimated from slice area."),
                                     confidence="low",
                                 ),
                             ),
@@ -154,8 +150,13 @@ EXTRACTION_PROMPT = (
     "record an estimated value. Use y-axis ticks for bars and lines; for a pie without printed "
     "numbers estimate each slice share as a percentage of the whole, adding to about 100. "
     "Every estimate has status 'estimated', a method, and a display beginning with 'about'. "
-    "For more than 12 points, estimate at most 12 evenly spaced points and say so in a warning. "
-    "Omit values only when no axis scale is readable and the chart is not a pie. Keep every "
+    "Estimate at most 12 points per series. If a chart has more, estimate only labelled or "
+    "tick-aligned points and say so once in one warning. For pie and donut charts, estimate "
+    "each slice share once and do not repeat the data. Keep every method, evidence basis, and "
+    "warning string to one short sentence. If a value cannot be estimated from the geometry "
+    "with reasonable care, omit it and report it in warnings, as before. Do not pad the output. "
+    "For non-pie charts, omit values when no axis scale is readable or geometry cannot be "
+    "estimated with reasonable care. Keep every "
     "rule about read values: only text visibly printed is read and its exact display is kept. "
     "A number inferred from chart geometry is status 'estimated', with the inference method "
     "and an approximate display that signals uncertainty. Omit anything that cannot be "
