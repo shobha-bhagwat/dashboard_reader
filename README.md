@@ -59,7 +59,7 @@ Open `http://127.0.0.1:8000/` and upload a PNG or JPG. Python 3.13 is required. 
 <details>
 <summary>Built with Codex: the eight stages</summary>
 
-I drafted the plan and prompts with help from an AI assistant, and Codex wrote all the code. I performed the described manual checks and live benchmark calls locally. I did not use Docker, hosted URLs, scheduled tasks, skills or an @codex review.
+I drafted the plan and prompts, and Codex wrote all the code. I performed the described manual checks and live benchmark calls locally. I did not use Docker, hosted URLs, scheduled tasks, skills or an @codex review.
 
 | Stage | Work recorded | Prompt model and effort labels |
 | --- | --- | --- |
