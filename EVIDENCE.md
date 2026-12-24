@@ -554,6 +554,19 @@ Successfully built dashboard_reader-0.1.0.tar.gz and dashboard_reader-0.1.0-py3-
 - **Artifacts:** [EVIDENCE.md](EVIDENCE.md); [docs/BENCHMARK.md](docs/BENCHMARK.md); PR [#7](https://github.com/shobha-bhagwat/dashboard_reader/pull/7).
 - **Checks:** No code checks or live calls. Codex token counts and durations per task: not captured. Full Codex replies: not captured.
 
+### README rewrite
+
+- **Goal:** Rewrite README.md from the supplied draft using repository-verified claims, benchmark results, prompt labels, generated summary output, image assets, Mermaid diagrams, and a checked relative-link set.
+- **Prompt summary:** User requested a README-only rewrite, with no live calls or commit; every draft claim was to be checked against repository files, unresolved facts left as TODO(user), and the final report to list TODOs, changed or removed claims, omitted images, and relative-link results.
+- **Model:** 5.6 Luna
+- **Reasoning effort:** LIGHT
+- **Why:** User supplied this model and effort for the documentation evidence task.
+- **Codex features used:** Codex-assisted README editing and local repository inspection; no live calls.
+- **Artifacts:** [README.md](README.md); [evidence/prompts/README.md](evidence/prompts/README.md); [docs/BENCHMARK.md](docs/BENCHMARK.md); [benchmark/results.json](benchmark/results.json); [fixtures/recorded/estimated_bars.json](fixtures/recorded/estimated_bars.json).
+- **Result:** I recorded the demo GIF and screenshots myself with ScreenToGif and the Windows snipping tool, using only benchmark images. Codex wrote the README text from my draft after checking each claim against the repository. I reviewed the result on GitHub and resolved the TODO(user) items myself. All three referenced image files existed, and all 13 relative links checked resolved. No images were omitted.
+- **Checks:** No code checks or live calls. Codex token counts and durations per task: not captured. Full Codex replies: not captured.
+- **TODO(user) list:** The earlier benchmark note asked to confirm whether “GPT-6 Luna” and “6 Luna” referred to the same model; the review note asked to confirm whether Codex reported the `app/config.py` None-safe validator change; the README rewrite left no unresolved TODO(user) item after my GitHub review.
+
 ## 7. Ship
 
 ### Task: [add task name]
